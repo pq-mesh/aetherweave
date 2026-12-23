@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AetherWeave &amp; Aetheron (ATN) — Protocol &amp; Mainnet Feed</title>
+  <subtitle>Post-Quantum Causal Holographic Consensus, O(1) State Folding, 768-bit ZK Privacy &amp; Zero-Fee AI Agent MCP Micro-Payments</subtitle>
+  <link href="https://pq-mesh.github.io/aetherweave/feed.xml" rel="self" />
+  <link href="https://pq-mesh.github.io/aetherweave/portal/" />
+  <id>https://pq-mesh.github.io/aetherweave/</id>
+  <updated>2026-12-23T02:05:00Z</updated>
+  <author>
+    <name>AetherWeave Genesis</name>
+  </author>
+
+  <entry>
+    <title>AetherWeave &amp; Aetheron (ATN) v1.0.0 Fair-Launch Mainnet &amp; Singapore Genesis Seeds Live</title>
+    <link href="https://github.com/pq-mesh/aetherweave/releases/tag/v1.0.0-genesis" />
+    <id>urn:aetherweave:release:v1.0.0-genesis</id>
+    <updated>2026-12-23T02:05:00Z</updated>
+    <summary>Zero pre-mine, zero admin keys, pure Python stdlib reference implementation with O(1) holographic folding (113.39x smaller than linear blockchains at 200 txs), 768-bit Pedersen NIZK privacy, 4.03ms double-spend Poison Pills, native AI Agent MCP server, and live Singapore public seed nodes at tcp://43.156.0.138:19001..19003.</summary>
+  </entry>
+</feed>
