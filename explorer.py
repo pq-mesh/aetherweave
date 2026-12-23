@@ -41,7 +41,10 @@ def _parse_seed_env() -> Dict[str, Tuple[str, int]]:
 SEED_NODES = _parse_seed_env()
 PUBLIC_FAUCET_STATE: Dict[str, Any] = {}
 LAST_FAUCET_BY_IP: Dict[str, float] = {}
-FAUCET_COOLDOWN_SEC = 10.0
+GLOBAL_FAUCET_TIMESTAMPS: list[float] = []
+FAUCET_COOLDOWN_SEC = 30.0
+GLOBAL_MAX_FAUCET_PER_MIN = 12
+MAX_REQUEST_BODY_BYTES = 4096
 
 
 async def ensure_faucet_initialized() -> None:
@@ -247,7 +250,7 @@ EXPLORER_HTML = """<!DOCTYPE html>
 <body>
   <header>
     <div class="hdr-in">
-      <div class="brand">AetherWeave <span>Singapore Mainnet / 43.156.0.138</span></div>
+      <div class="brand">AetherWeave <span>Singapore Mainnet / SG-3</span></div>
       <div class="hdr-act">
         <span><span class="dot"></span><span id="syncTime">syncing...</span></span>
         <a class="link-btn" href="/pioneer">Pioneer Credential</a>
@@ -359,7 +362,7 @@ EXPLORER_HTML = """<!DOCTYPE html>
       document.getElementById("nodeRows").innerHTML = list.map(n => `
         <tr>
           <td><strong>${n.node_id}</strong></td>
-          <td>43.156.0.138:${n.port || '?'}</td>
+          <td>sg-mesh:${n.port || '?'}</td>
           <td><span class="dot ${n.ok?'':'off'}"></span>${n.ok ? 'ONLINE' : 'OFFLINE'}</td>
           <td><strong>${n.crypto_backend || 'PYTHON_STDLIB'}</strong></td>
           <td>${n.uptime_sec ?? 0}s</td>
@@ -553,6 +556,9 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -573,13 +579,22 @@ class ExplorerHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         if self.path == "/api/faucet":
-            client_ip = self.client_address[0]
+            client_ip = (self.headers.get("CF-Connecting-IP") or self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
             now = time.time()
+            # Global anti-DoS rate limit
+            GLOBAL_FAUCET_TIMESTAMPS[:] = [t for t in GLOBAL_FAUCET_TIMESTAMPS if now - t < 60.0]
+            if len(GLOBAL_FAUCET_TIMESTAMPS) >= GLOBAL_MAX_FAUCET_PER_MIN:
+                self._send(429, "application/json", b'{"ok":false,"error":"Global rate limit reached; try again shortly"}')
+                return
             if now - LAST_FAUCET_BY_IP.get(client_ip, 0.0) < FAUCET_COOLDOWN_SEC:
-                self._send(429, "application/json", b'{"ok":false,"error":"Rate limited: wait 10 seconds"}')
+                self._send(429, "application/json", b'{"ok":false,"error":"Rate limited: wait 30 seconds"}')
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if length > MAX_REQUEST_BODY_BYTES:
+                self._send(413, "application/json", b'{"ok":false,"error":"Payload too large"}')
                 return
             LAST_FAUCET_BY_IP[client_ip] = now
-            length = int(self.headers.get("Content-Length", "0"))
+            GLOBAL_FAUCET_TIMESTAMPS.append(now)
             raw = self.rfile.read(length) if length > 0 else b"{}"
             try:
                 body = json.loads(raw.decode("utf-8"))
@@ -589,8 +604,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             try:
                 res = asyncio.run(run_public_zk_faucet_tx(recipient))
                 self._send(200, "application/json; charset=utf-8", json.dumps(res, ensure_ascii=False).encode("utf-8"))
-            except Exception as exc:
-                self._send(500, "application/json; charset=utf-8", json.dumps({"ok": False, "error": str(exc)}).encode("utf-8"))
+            except Exception:
+                self._send(500, "application/json; charset=utf-8", b'{"ok":false,"error":"Internal consensus error"}')
         else:
             self._send(404, "application/json", b'{"error":"not_found"}')
 
