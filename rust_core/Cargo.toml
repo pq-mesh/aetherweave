@@ -1,9 +1,9 @@
 [package]
 name = "aetherweave_core"
-version = "3.0.0"
+version = "4.0.0"
 edition = "2021"
 license = "MIT"
-description = "High-performance Rust & WebAssembly core for AetherWeave O(1) Holographic State Folding and Post-Quantum Hash Primitives"
+description = "Production-grade Rust, C-ABI FFI, and WebAssembly cryptographic core for AetherWeave v4.0"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -14,5 +14,12 @@ wasm = ["dep:wasm-bindgen"]
 
 [dependencies]
 sha3 = "0.10"
+blake2 = "0.10"
 hex = "0.4"
 wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

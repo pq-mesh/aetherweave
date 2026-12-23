@@ -96,7 +96,7 @@ async def fetch_live_mainnet() -> Dict[str, Any]:
         else:
             nodes[nid] = {"ok": False, "node_id": nid, "error": str(res)}
     return {
-        "protocol": "AetherWeave v3.0",
+        "protocol": "AetherWeave v4.0",
         "online_nodes": online,
         "total_nodes": len(SEED_NODES),
         "timestamp_utc": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
@@ -249,6 +249,7 @@ EXPLORER_HTML = """<!DOCTYPE html>
               <th>Node</th>
               <th>Endpoint</th>
               <th>Status</th>
+              <th>Engine</th>
               <th>Uptime</th>
               <th>PQ Pubkey</th>
               <th>ZK Txs</th>
@@ -326,6 +327,7 @@ EXPLORER_HTML = """<!DOCTYPE html>
           <td><strong>${n.node_id}</strong></td>
           <td>43.156.0.138:${n.port || '?'}</td>
           <td><span class="dot ${n.ok?'':'off'}"></span>${n.ok ? 'ONLINE' : 'OFFLINE'}</td>
+          <td><strong>${n.crypto_backend || 'PYTHON_STDLIB'}</strong></td>
           <td>${n.uptime_sec ?? 0}s</td>
           <td>${n.pubkey || '-'}</td>
           <td><strong>${n.zk_tx_count ?? 0}</strong></td>

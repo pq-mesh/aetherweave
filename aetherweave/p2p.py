@@ -23,6 +23,7 @@ from .consensus import EquivocationPoisonPill, QuorumCertificate, WitnessCommitt
 from .crypto import HolographicProof, PQIdentity, PQSignature
 from .economics import AccountEconomicState, AetheronEconomicsEngine
 from .network import AetherNode
+from .rust_bridge import RUST_BRIDGE
 from .storage import SQLiteLedgerStore
 from .zk_folding import ZKConfidentialTransferProof, ZKHolographicEngine
 
@@ -346,6 +347,7 @@ class P2PNodeServer:
                 "port": self.port,
                 "uptime_sec": round(time.time() - self.started_at, 1),
                 "pubkey": self.node.public_key[:16] + "...",
+                "crypto_backend": RUST_BRIDGE.backend_name,
                 "reward_address": self.reward_address,
                 "reward_balance_atn": reward_acc.balance if reward_acc else 0.0,
                 "reward_merit_score": round(reward_acc.merit_score, 2) if reward_acc else 0.0,

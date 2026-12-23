@@ -51,6 +51,6 @@ jobs:
       - name: Checkout AetherWeave
         uses: actions/checkout@v4
 
-      - name: Run Rust Core Unit Tests (1000-step O(1) Holographic Folding)
+      - name: Run Rust v4.0 Production Core Tests & Release Build
         working-directory: rust_core
-        run: cargo test --verbose
+        run: cargo test --release --verbose && cargo build --release

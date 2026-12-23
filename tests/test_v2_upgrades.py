@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from aetherweave.p2p import P2PNodeServer
+from aetherweave.rust_bridge import RUST_BRIDGE
 from aetherweave.v2_upgrades import (
     AntiSybilGate,
     CommutativeShardedVault,
@@ -70,6 +71,12 @@ class TestAetherWeaveV2(unittest.TestCase):
         self.assertEqual(len(committee), 5)
         sybil_seats = sum(1 for nid in committee if nid.startswith("sybil-"))
         self.assertLessEqual(sybil_seats, 1)
+
+    def test_rust_bridge_vdf_and_fold_parity(self):
+        out = RUST_BRIDGE.solve_vdf("sg-node-0", "v4-challenge", 200)
+        self.assertEqual(len(out), 64)
+        self.assertTrue(RUST_BRIDGE.verify_vdf("sg-node-0", "v4-challenge", 200, out))
+        self.assertFalse(RUST_BRIDGE.verify_vdf("sg-node-0", "v4-challenge", 200, "0" * 64))
 
     def test_pq_frame_cipher_auth_encryption(self):
         cipher = PQFrameCipher(os.urandom(32))
