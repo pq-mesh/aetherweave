@@ -4,6 +4,7 @@
 > *No global serial chain. No mining waste. No pre-mine. No admin keys. O(1) holographic state. 768-bit zero-knowledge privacy. Native AI Agent zero-fee micro-payments.*
 
 [![Mainnet Autopilot CI](https://github.com/pq-mesh/aetherweave/actions/workflows/mainnet-autopilot.yml/badge.svg)](https://github.com/pq-mesh/aetherweave/actions/workflows/mainnet-autopilot.yml)
+[![Glama MCP Score](https://glama.ai/mcp/servers/pq-mesh/aetherweave/badges/score.svg)](https://glama.ai/mcp/servers/pq-mesh/aetherweave)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38bdf8.svg)](https://www.python.org/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20External-c084fc.svg)](#quick-start)
