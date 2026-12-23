@@ -40,3 +40,18 @@ services:
     ports:
       - "19003:19003"
     restart: unless-stopped
+
+  explorer:
+    build: .
+    command: python explorer.py
+    environment:
+      - AETHERWEAVE_EXPLORER_SEEDS=node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003
+      - EXPLORER_HOST=0.0.0.0
+      - EXPLORER_PORT=18888
+    ports:
+      - "18888:18888"
+    depends_on:
+      - node-0
+      - node-1
+      - node-2
+    restart: unless-stopped
