@@ -30,6 +30,16 @@ Legacy blockchains force an asynchronous universe into a single global serial qu
 
 ---
 
+## Beyond Currency: Real-World Infrastructure Use Cases
+
+Aetheron (ATN) is only the economic fuel — **AetherWeave** itself is a post-blockchain distributed trust OS built for:
+- **AI Agent Identity & Machine Economy**: Zero-KYC post-quantum identities + zero-fee MCP micro-settlements for autonomous agents trading compute, data, and APIs.
+- **Zero-Leak Enterprise & Financial Auditing**: Prove balance conservation and tamper-free compliance in O(1) (~825 B) without ever exposing plaintext records.
+- **Offline-First IoT, Drones & Deep-Space Meshes**: Continue local state progression during network partitions and merge losslessly upon reconnection.
+- **Post-Quantum DID & Software Supply-Chain Security**: Quantum-resistant XMSS-WOTS+ attestations with 4ms equivocation Poison-Pill revocation.
+
+---
+
 ## Real Reproducible Benchmarks (Python 3.12)
 
 | Metric | Legacy Linear Blockchain | **AetherWeave + Aetheron** |

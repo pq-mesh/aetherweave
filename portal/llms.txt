@@ -22,6 +22,12 @@
 4. O(1) Constant State Proofs: ~825 bytes per object regardless of transaction history depth (113.39x smaller than linear chains at 200 txs).
 5. Instant Equivocation Defense: Double-spending triggers a self-verifying Poison Pill that quarantines attackers mesh-wide in ~4 ms.
 
+## Beyond Currency — Four Core Infrastructure Applications
+1. AI Agent Identity & Machine Economy: Zero-KYC post-quantum identities and zero-fee MCP micro-payments for autonomous compute/API/data exchange.
+2. Zero-Leak Enterprise, Financial & Healthcare Auditing: O(1) holographic proofs + 768-bit ZK verification without revealing plaintext business or user data.
+3. Partition-Resilient IoT, Autonomous Fleets & Satellite/Deep-Space Networks: Local-first causal progression during disconnections with lossless merge upon heal.
+4. Post-Quantum Digital Identity (PQ-DID) & Software Supply-Chain Verification: XMSS-WOTS+ signatures with 4ms Poison-Pill compromise revocation.
+
 ## Standard MCP Server Integration
 Run `python aetherweave_mcp.py` over JSON-RPC 2.0 stdio transport.
 Exposed tools:
