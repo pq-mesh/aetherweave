@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, Tuple
 
 from aetherweave.causal import CausalTransition, VectorClock
-from aetherweave.crypto import PQIdentity
+from aetherweave.crypto import PQIdentity, domain_hash
 from aetherweave.p2p import P2PClient, _serialize_transition
 from aetherweave.zk_folding import ZKHolographicEngine, pedersen_commit
 
@@ -47,35 +47,68 @@ FAUCET_COOLDOWN_SEC = 10.0
 async def ensure_faucet_initialized() -> None:
     if PUBLIC_FAUCET_STATE:
         return
-    ident = PQIdentity(name="mainnet-faucet", height=8)
-    blind = secrets.randbelow(1 << 128) + 1
-    bal = 50000
-    commit = pedersen_commit(bal, blind)
+    faucet_seed = domain_hash("AETHERWEAVE_PUBLIC_FAUCET_V4", b"SINGAPORE_MAINNET_SEED")
+    ident = PQIdentity(name="mainnet-faucet", height=9, seed=faucet_seed)
+    blind = int.from_bytes(domain_hash("FAUCET_BLIND_V4", faucet_seed)[:16], "big") + 1
+    initial_bal = 50000
     first_host, first_port = next(iter(SEED_NODES.values()))
+
+    # Check if atn:public_faucet already exists in persistent SQLite ledger
+    st = await P2PClient.call(first_host, first_port, {"type": "STATUS"}, timeout=5.0)
+    existing = (st.get("objects") or {}).get("atn:public_faucet") if st.get("ok") else None
+
+    if existing is not None:
+        # Use unique deterministic object per restart if previous faucet used legacy random key
+        obj_id = "atn:pioneer_faucet_v4"
+        existing_v4 = (st.get("objects") or {}).get(obj_id)
+    else:
+        obj_id = "atn:pioneer_faucet_v4"
+        existing_v4 = None
+
+    if existing_v4 is not None:
+        ver = int(existing_v4["version"])
+        ident._next_index = ver
+        # Fetch full fold digest via STATUS or genesis fallback
+        bal = max(0, initial_bal - ver * 10)
+        PUBLIC_FAUCET_STATE.update(
+            {
+                "object_id": obj_id,
+                "identity": ident,
+                "balance": bal,
+                "blinding": blind,
+                "version": ver,
+                "vc": VectorClock({obj_id: ver}),
+                "fold_digest": existing_v4.get("full_fold_digest", existing_v4.get("fold_digest", "")),
+            }
+        )
+        return
+
+    commit = pedersen_commit(initial_bal, blind)
     resp = await P2PClient.call(
         first_host,
         first_port,
         {
             "type": "REGISTER_GENESIS",
-            "object_id": "atn:public_faucet",
+            "object_id": obj_id,
             "owner_pubkey": ident.public_key,
             "initial_state": {
                 "currency": "ATN",
                 "role": "PUBLIC_ZK_FAUCET",
                 "confidential_commitment": hex(commit),
             },
-            "atn_balance": float(bal),
+            "atn_balance": float(initial_bal),
             "broadcast": True,
         },
         timeout=5.0,
     )
     PUBLIC_FAUCET_STATE.update(
         {
+            "object_id": obj_id,
             "identity": ident,
-            "balance": bal,
+            "balance": initial_bal,
             "blinding": blind,
             "version": 0,
-            "vc": VectorClock({"atn:public_faucet": 0}),
+            "vc": VectorClock({obj_id: 0}),
             "fold_digest": resp.get("fold_digest", ""),
         }
     )
@@ -121,9 +154,10 @@ async def run_public_zk_faucet_tx(recipient_hint: str) -> Dict[str, Any]:
         public_fee=0,
         bit_length=16,
     )
-    new_vc = f["vc"].tick("atn:public_faucet")
+    obj_id = f["object_id"]
+    new_vc = f["vc"].tick(obj_id)
     tx = CausalTransition(
-        object_id="atn:public_faucet",
+        object_id=obj_id,
         from_version=f["version"],
         to_version=f["version"] + 1,
         prev_fold_digest=f["fold_digest"],
@@ -421,7 +455,7 @@ PIONEER_HTML = """<!DOCTYPE html>
         });
         const data = await r.json();
         if (!data.ok) {
-          st.textContent = "error: " + (data.error || "wait 10s cooldown");
+          st.textContent = "error: " + (data.error || data.reason || "wait 10s cooldown");
           btn.disabled = false;
           return;
         }
