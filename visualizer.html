@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherWeave — 超越区块链的因果全息网格模拟器</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0e1628;
+      --border: #1e2d4a;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #101b36 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    header {
+      max-width: 1360px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .title h1 {
+      font-size: 1.55rem;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+    .title p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      background: #142038;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--cyan); box-shadow: 0 0 14px rgba(56,189,248,0.25); }
+    button.primary { background: linear-gradient(135deg, #0284c7, #6366f1); border: none; }
+    button.gold { border-color: rgba(251,191,36,0.5); color: var(--gold); }
+    button.danger { border-color: rgba(251,113,133,0.55); color: var(--rose); }
+    button.emerald { border-color: rgba(52,211,153,0.55); color: var(--emerald); }
+
+    .grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(14, 22, 40, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-header h2 { font-size: 1.05rem; }
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(56,189,248,0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(56,189,248,0.3);
+    }
+    .badge.warn { background: rgba(251,113,133,0.12); color: var(--rose); border-color: rgba(251,113,133,0.3); }
+    .badge.ok { background: rgba(52,211,153,0.12); color: var(--emerald); border-color: rgba(52,211,153,0.3); }
+
+    canvas {
+      width: 100%;
+      height: 360px;
+      background: #060a12;
+      border-radius: 10px;
+      border: 1px solid #162238;
+      display: block;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .metric {
+      background: #0a1120;
+      border: 1px solid #182540;
+      border-radius: 9px;
+      padding: 10px;
+      text-align: center;
+    }
+    .metric .label { font-size: 0.74rem; color: var(--muted); }
+    .metric .val { font-size: 1.18rem; font-weight: 700; margin-top: 4px; }
+    .val.cyan { color: var(--cyan); }
+    .val.emerald { color: var(--emerald); }
+    .val.rose { color: var(--rose); }
+    .val.gold { color: var(--gold); }
+
+    .log-panel {
+      max-width: 1360px;
+      margin: 18px auto 0;
+      background: rgba(14, 22, 40, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .log-panel h3 { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+    #logBox {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.8rem;
+      max-height: 155px;
+      overflow-y: auto;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .log-line { border-bottom: 1px dashed rgba(30,45,74,0.6); padding: 2px 0; }
+    .log-line.pill { color: var(--purple); font-weight: 600; }
+    .log-line.ent { color: var(--gold); }
+    .log-line.ok { color: var(--emerald); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>AetherWeave — 后量子因果全息网格模拟器</h1>
+      <p>实时对比：传统全局线性区块链 (O(N) 串行膨胀) vs AetherWeave 因果光锥全息网 (O(1) 折叠 · 零质押 · 数学毒丸免疫)</p>
+    </div>
+    <div class="controls">
+      <button class="primary" onclick="triggerParallelBurst()">⚡ 发射并行因果交易 (×8)</button>
+      <button class="gold" onclick="triggerEntanglement()">🔗 跨对象原子因果纠缠</button>
+      <button class="danger" onclick="triggerDoubleSpend()">☠️ 注入双花攻击 (触发数学毒丸)</button>
+      <button class="emerald" id="partBtn" onclick="togglePartition()">🛰️ 模拟星际断网分区</button>
+      <button onclick="resetSim()">↺ 重置</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left: Legacy Linear Blockchain -->
+    <section class="card">
+      <div class="card-header">
+        <h2>传统线性区块链 (Legacy Blockchain)</h2>
+        <span class="badge warn" id="bcStatus">全局单链串行排队</span>
+      </div>
+      <canvas id="bcCanvas" width="520" height="360"></canvas>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">已确认交易 / 排队</div>
+          <div class="val rose" id="bcTx">0 / 0</div>
+        </div>
+        <div class="metric">
+          <div class="label">全节点账本膨胀</div>
+          <div class="val rose" id="bcBytes">512 B</div>
+        </div>
+        <div class="metric">
+          <div class="label">状态复杂度</div>
+          <div class="val rose">O(N) 线性增长</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: AetherWeave Causal Holographic Mesh -->
+    <section class="card">
+      <div class="card-header">
+        <h2>AetherWeave 因果全息网格 (Post-Quantum CHC)</h2>
+        <span class="badge ok" id="awStatus">多光锥零锁并行 · 全息折叠活跃</span>
+      </div>
+      <canvas id="awCanvas" width="800" height="360"></canvas>
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">并行终态确认数</div>
+          <div class="val emerald" id="awTx">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">单对象全息证明体积</div>
+          <div class="val cyan" id="awBytes">825 B (恒定)</div>
+        </div>
+        <div class="metric">
+          <div class="label">双花毒丸熔断数</div>
+          <div class="val gold" id="awPills">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="log-panel">
+    <h3>实时协议事件追踪 (Causal Events &amp; Cryptographic Telemetry)</h3>
+    <div id="logBox"></div>
+  </section>
+
+  <script>
+    const bcCanvas = document.getElementById("bcCanvas");
+    const bcCtx = bcCanvas.getContext("2d");
+    const awCanvas = document.getElementById("awCanvas");
+    const awCtx = awCanvas.getContext("2d");
+
+    const STRAND_NAMES = [
+      "Strand A (Earth-1)",
+      "Strand B (Earth-2)",
+      "Strand C (Earth-3)",
+      "Strand D (Mars-1)",
+      "Strand E (Mars-2)",
+      "Strand F (Mars-3)"
+    ];
+
+    let state = {};
+
+    function resetSim() {
+      state = {
+        bcBlocks: [{ height: 0, txs: 1, label: "Genesis" }],
+        bcQueue: 0,
+        bcConfirmed: 0,
+        bcBytes: 512,
+        bcTimer: 0,
+
+        strands: STRAND_NAMES.map((name, i) => ({
+          id: i,
+          name,
+          island: i < 3 ? "EARTH" : "MARS",
+          version: 0,
+          frozen: false,
+          nodes: [{ x: 95, v: 0, type: "genesis" }],
+        })),
+        entanglements: [],
+        pulses: [],
+        awConfirmed: 0,
+        pills: 0,
+        partitioned: false,
+      };
+      document.getElementById("partBtn").textContent = "🛰️ 模拟星际断网分区";
+      document.getElementById("bcStatus").textContent = "全局单链串行排队";
+      document.getElementById("awStatus").textContent = "多光锥零锁并行 · 全息折叠活跃";
+      document.getElementById("logBox").innerHTML = "";
+      log("系统初始化完成：已创建 6 条独立后量子因果光锥与 1 条传统基线单链。", "ok");
+      updateMetrics();
+    }
+
+    function log(msg, cls = "") {
+      const box = document.getElementById("logBox");
+      const now = new Date().toLocaleTimeString();
+      const div = document.createElement("div");
+      div.className = "log-line " + cls;
+      div.textContent = `[${now}] ${msg}`;
+      box.prepend(div);
+    }
+
+    function updateMetrics() {
+      document.getElementById("bcTx").textContent = `${state.bcConfirmed} / ${state.bcQueue}`;
+      document.getElementById("bcBytes").textContent = state.bcBytes >= 1024
+        ? `${(state.bcBytes / 1024).toFixed(2)} KB`
+        : `${state.bcBytes} B`;
+      document.getElementById("awTx").textContent = `${state.awConfirmed}`;
+      document.getElementById("awBytes").textContent = `825 B (恒定 O(1))`;
+      document.getElementById("awPills").textContent = `${state.pills}`;
+    }
+
+    function triggerParallelBurst() {
+      // Legacy blockchain must queue all 8 transactions serially
+      state.bcQueue += 8;
+      // AetherWeave executes concurrently across non-frozen strands immediately
+      let executed = 0;
+      for (let i = 0; i < 8; i++) {
+        const s = state.strands[i % state.strands.length];
+        if (s.frozen) continue;
+        s.version += 1;
+        const lastX = s.nodes[s.nodes.length - 1].x;
+        s.nodes.push({ x: Math.min(lastX + 58, 740), v: s.version, type: "normal" });
+        if (s.nodes.length > 10) {
+          // Holographic pruning: older history folded into constant-size proof!
+          s.nodes.shift();
+          s.nodes.forEach((n, idx) => n.x = 95 + idx * 62);
+        }
+        state.awConfirmed += 1;
+        executed++;
+      }
+      log(`⚡ 发射 8 笔独立交易：传统单链被迫串行排队 (${state.bcQueue} 笔积压)；AetherWeave 在 ${executed} 条光锥零锁并行确认并完成 O(1) 全息折叠！`, "ok");
+      updateMetrics();
+    }
+
+    function triggerEntanglement() {
+      const candidates = state.strands.filter(s => !s.frozen && (!state.partitioned || s.island === "EARTH"));
+      if (candidates.length < 2) {
+        log("可用因果光锥不足，无法建立原子纠缠。", "pill");
+        return;
+      }
+      const a = candidates[0];
+      const b = candidates[1];
+      a.version += 1;
+      b.version += 1;
+      const nx = Math.min(Math.max(a.nodes[a.nodes.length - 1].x, b.nodes[b.nodes.length - 1].x) + 60, 730);
+      a.nodes.push({ x: nx, v: a.version, type: "entangled" });
+      b.nodes.push({ x: nx, v: b.version, type: "entangled" });
+      if (a.nodes.length > 10) { a.nodes.shift(); a.nodes.forEach((n, idx) => n.x = 95 + idx * 62); }
+      if (b.nodes.length > 10) { b.nodes.shift(); b.nodes.forEach((n, idx) => n.x = 95 + idx * 62); }
+      state.entanglements.push({ s1: a.id, s2: b.id, x: a.nodes[a.nodes.length - 1].x, alpha: 1.0 });
+      state.awConfirmed += 2;
+      state.bcQueue += 2;
+      log(`🔗 原子因果纠缠成功：${a.name} ⇄ ${b.name} 局部两阶段见证锁定并原子互换，其余光锥零阻塞！`, "ent");
+      updateMetrics();
+    }
+
+    function triggerDoubleSpend() {
+      const target = state.strands.find(s => !s.frozen);
+      if (!target) {
+        log("所有光锥均已冻结，请点击重置开始新实验。", "pill");
+        return;
+      }
+      target.frozen = true;
+      state.pills += 1;
+      const lastNode = target.nodes[target.nodes.length - 1];
+      const y = 45 + target.id * 54;
+      state.pulses.push({ x: lastNode.x, y, r: 8, alpha: 1.0 });
+      log(`☠️ 检测到 ${target.name} 在版本 v${target.version} 签发双花分叉！EquivocationPoisonPill 数学毒丸已激活，4ms 内全网广播并永久熔断作恶公钥！`, "pill");
+      updateMetrics();
+    }
+
+    function togglePartition() {
+      state.partitioned = !state.partitioned;
+      const btn = document.getElementById("partBtn");
+      if (state.partitioned) {
+        btn.textContent = "🌐 恢复连接并无损合流";
+        document.getElementById("bcStatus").textContent = "⚠️ 分区停机 / 分叉风险";
+        document.getElementById("awStatus").textContent = "🛰️ Earth / Mars 双孤岛独立推进中";
+        log("🛰️ 网络已物理分裂为 Earth 与 Mars 两个孤岛：传统区块链停摆；AetherWeave 两孤岛仍可独立执行本地因果交易！", "ent");
+      } else {
+        btn.textContent = "🛰️ 模拟星际断网分区";
+        document.getElementById("bcStatus").textContent = "全局单链串行排队";
+        document.getElementById("awStatus").textContent = "✅ 分区已无损全息合流";
+        log("🌐 网络重连：所有孤岛通过恒定 825B 全息证明完成无损合流，零区块回滚！", "ok");
+      }
+    }
+
+    function drawBlockchain() {
+      bcCtx.clearRect(0, 0, bcCanvas.width, bcCanvas.height);
+
+      // Process serial queue slowly (simulating global block time)
+      if (!state.partitioned && state.bcQueue > 0) {
+        state.bcTimer += 1;
+        if (state.bcTimer >= 36) {
+          state.bcTimer = 0;
+          state.bcQueue -= 1;
+          state.bcConfirmed += 1;
+          state.bcBytes += 468;
+          state.bcBlocks.push({ height: state.bcBlocks.length, txs: 1 });
+          if (state.bcBlocks.length > 7) state.bcBlocks.shift();
+          updateMetrics();
+        }
+      }
+
+      // Draw linear chain
+      bcCtx.font = "12px sans-serif";
+      bcCtx.fillStyle = "#94a3b8";
+      bcCtx.fillText(
+        state.partitioned ? "网络分区中：全局单链无法达成多数共识 (停滞)" : "全局单链串行出块（所有无关交易被迫排队）：",
+        18, 28
+      );
+
+      state.bcBlocks.forEach((blk, idx) => {
+        const x = 22 + idx * 70;
+        const y = 78;
+        if (idx > 0) {
+          bcCtx.strokeStyle = "#475569";
+          bcCtx.lineWidth = 2;
+          bcCtx.beginPath();
+          bcCtx.moveTo(x - 16, y + 24);
+          bcCtx.lineTo(x, y + 24);
+          bcCtx.stroke();
+        }
+        bcCtx.fillStyle = state.partitioned ? "#3f1d2b" : "#1e293b";
+        bcCtx.strokeStyle = state.partitioned ? "#fb7185" : "#64748b";
+        bcCtx.lineWidth = 1.5;
+        bcCtx.beginPath();
+        bcCtx.roundRect(x, y, 54, 48, 8);
+        bcCtx.fill();
+        bcCtx.stroke();
+
+        bcCtx.fillStyle = "#e2e8f0";
+        bcCtx.font = "bold 11px monospace";
+        bcCtx.fillText(`#${blk.height}`, x + 12, y + 22);
+        bcCtx.fillStyle = "#94a3b8";
+        bcCtx.font = "10px monospace";
+        bcCtx.fillText("O(N)", x + 13, y + 38);
+      });
+
+      // Draw mempool queue bar
+      bcCtx.fillStyle = "#94a3b8";
+      bcCtx.font = "12px sans-serif";
+      bcCtx.fillText(`全局 Mempool 拥堵队列：${state.bcQueue} 笔等待串行打包`, 18, 178);
+      bcCtx.fillStyle = "#0f172a";
+      bcCtx.fillRect(18, 192, 480, 22);
+      const ratio = Math.min(state.bcQueue / 24, 1);
+      bcCtx.fillStyle = "#fb7185";
+      bcCtx.fillRect(18, 192, 480 * ratio, 22);
+
+      // Draw O(N) storage bloat chart
+      bcCtx.fillStyle = "#94a3b8";
+      bcCtx.fillText("账本存储体积膨胀趋势 (Bytes)：", 18, 250);
+      const barW = Math.min((state.bcBytes / 12000) * 480, 480);
+      bcCtx.fillStyle = "#0f172a";
+      bcCtx.fillRect(18, 264, 480, 24);
+      const grad = bcCtx.createLinearGradient(18, 0, 498, 0);
+      grad.addColorStop(0, "#f59e0b");
+      grad.addColorStop(1, "#ef4444");
+      bcCtx.fillStyle = grad;
+      bcCtx.fillRect(18, 264, Math.max(barW, 18), 24);
+      bcCtx.fillStyle = "#ffffff";
+      bcCtx.font = "bold 11px monospace";
+      bcCtx.fillText(`${state.bcBytes} Bytes (永续膨胀)`, 26, 280);
+    }
+
+    function drawAetherWeave() {
+      awCtx.clearRect(0, 0, awCanvas.width, awCanvas.height);
+
+      // Partition divider line
+      if (state.partitioned) {
+        awCtx.save();
+        awCtx.setLineDash([6, 6]);
+        awCtx.strokeStyle = "rgba(251, 191, 36, 0.7)";
+        awCtx.lineWidth = 2;
+        awCtx.beginPath();
+        awCtx.moveTo(12, 182);
+        awCtx.lineTo(788, 182);
+        awCtx.stroke();
+        awCtx.fillStyle = "#fbbf24";
+        awCtx.font = "bold 11px sans-serif";
+        awCtx.fillText("━━━ 物理断网分区边界 (Earth 孤岛 / Mars 孤岛各自本地运行) ━━━", 210, 178);
+        awCtx.restore();
+      }
+
+      // Draw each causal strand
+      state.strands.forEach((s, idx) => {
+        const y = 42 + idx * 54;
+        awCtx.fillStyle = s.frozen ? "#fb7185" : "#94a3b8";
+        awCtx.font = "11px monospace";
+        awCtx.fillText(s.name, 10, y - 12);
+
+        // Strand baseline
+        awCtx.strokeStyle = s.frozen ? "rgba(251,113,133,0.35)" : "rgba(56,189,248,0.28)";
+        awCtx.lineWidth = 2;
+        awCtx.beginPath();
+        awCtx.moveTo(95, y);
+        awCtx.lineTo(750, y);
+        awCtx.stroke();
+
+        // Nodes along strand
+        s.nodes.forEach((n, nIdx) => {
+          if (nIdx > 0) {
+            const prev = s.nodes[nIdx - 1];
+            awCtx.strokeStyle = s.frozen ? "#fb7185" : "#38bdf8";
+            awCtx.lineWidth = 2.5;
+            awCtx.beginPath();
+            awCtx.moveTo(prev.x, y);
+            awCtx.lineTo(n.x, y);
+            awCtx.stroke();
+          }
+          awCtx.beginPath();
+          awCtx.arc(n.x, y, nIdx === s.nodes.length - 1 ? 9 : 6, 0, Math.PI * 2);
+          awCtx.fillStyle = s.frozen
+            ? "#fb7185"
+            : n.type === "entangled"
+              ? "#fbbf24"
+              : nIdx === s.nodes.length - 1
+                ? "#34d399"
+                : "#38bdf8";
+          awCtx.fill();
+
+          if (nIdx === s.nodes.length - 1) {
+            awCtx.fillStyle = "#e2e8f0";
+            awCtx.font = "bold 10px monospace";
+            awCtx.fillText(s.frozen ? "FROZEN" : `v${n.v} [O(1)]`, n.x + 13, y + 4);
+          }
+        });
+      });
+
+      // Draw atomic entanglement arcs
+      state.entanglements.forEach(e => {
+        const y1 = 42 + e.s1 * 54;
+        const y2 = 42 + e.s2 * 54;
+        awCtx.save();
+        awCtx.strokeStyle = `rgba(251, 191, 36, ${e.alpha})`;
+        awCtx.lineWidth = 3;
+        awCtx.beginPath();
+        awCtx.moveTo(e.x, y1);
+        awCtx.bezierCurveTo(e.x + 35, (y1 + y2) / 2, e.x - 35, (y1 + y2) / 2, e.x, y2);
+        awCtx.stroke();
+        awCtx.restore();
+        e.alpha = Math.max(0.25, e.alpha - 0.004);
+      });
+
+      // Draw Poison Pill shockwaves
+      state.pulses = state.pulses.filter(p => p.alpha > 0.02);
+      state.pulses.forEach(p => {
+        awCtx.save();
+        awCtx.strokeStyle = `rgba(192, 132, 252, ${p.alpha})`;
+        awCtx.lineWidth = 3;
+        awCtx.beginPath();
+        awCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        awCtx.stroke();
+        awCtx.restore();
+        p.r += 4.5;
+        p.alpha *= 0.96;
+      });
+    }
+
+    function loop() {
+      drawBlockchain();
+      drawAetherWeave();
+      requestAnimationFrame(loop);
+    }
+
+    resetSim();
+    loop();
+  </script>
+</body>
+</html>

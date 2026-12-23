@@ -1,0 +1,28 @@
+{
+  "protocol": "AetherWeave-CHC-v1.0",
+  "currency": "Aetheron (ATN)",
+  "launch_model": "FAIR_LAUNCH_ZERO_PREMINE_ZERO_ADMIN_KEY",
+  "genesis_timestamp_utc": "2026-12-23T00:00:00Z",
+  "genesis_headline": "AetherWeave Genesis 2026-12-23: Beyond Linear Chains — Post-Quantum Causal Holographic Consensus & Negentropic Money",
+  "cryptography": {
+    "hash": "SHA3-256 + BLAKE2b (Domain-Separated)",
+    "signature": "XMSS-WOTS+ (w=16, Post-Quantum)",
+    "privacy": "768-bit RFC2409 Pedersen + Fiat-Shamir NIZK Range/Conservation",
+    "state_folding": "O(1) Recursive Holographic State Folding"
+  },
+  "economics": {
+    "premine_atn": 0,
+    "founder_tax": 0.0,
+    "emission_mechanism": "Proof of Useful Negentropy (PoUN)",
+    "dormancy_grace_epochs": 30,
+    "annual_dormancy_demurrage": 0.015,
+    "free_micro_quota_per_epoch": 20,
+    "witness_weight_formula": "sqrt(merit_score)"
+  },
+  "default_seed_nodes": [
+    "127.0.0.1:19001",
+    "127.0.0.1:19002",
+    "127.0.0.1:19003"
+  ],
+  "genesis_root_hash": "a90096a9e0086cfd54be4fb23e9a2a47a878b2545bd5a19cb8469d972ea94a0b"
+}
