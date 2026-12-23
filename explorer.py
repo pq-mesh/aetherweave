@@ -47,9 +47,9 @@ FAUCET_COOLDOWN_SEC = 10.0
 async def ensure_faucet_initialized() -> None:
     if PUBLIC_FAUCET_STATE:
         return
-    ident = PQIdentity(name="mainnet-faucet", height=9)
+    ident = PQIdentity(name="mainnet-faucet", height=8)
     blind = secrets.randbelow(1 << 128) + 1
-    bal = 1_000_000
+    bal = 50000
     commit = pedersen_commit(bal, blind)
     first_host, first_port = next(iter(SEED_NODES.values()))
     resp = await P2PClient.call(
@@ -286,8 +286,11 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             except Exception:
                 body = {}
             recipient = str(body.get("recipient", "atn1_visitor"))
-            res = asyncio.run(run_public_zk_faucet_tx(recipient))
-            self._send(200, "application/json; charset=utf-8", json.dumps(res, ensure_ascii=False).encode("utf-8"))
+            try:
+                res = asyncio.run(run_public_zk_faucet_tx(recipient))
+                self._send(200, "application/json; charset=utf-8", json.dumps(res, ensure_ascii=False).encode("utf-8"))
+            except Exception as exc:
+                self._send(500, "application/json; charset=utf-8", json.dumps({"ok": False, "error": str(exc)}).encode("utf-8"))
         else:
             self._send(404, "application/json", b'{"error":"not_found"}')
 
