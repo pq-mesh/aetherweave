@@ -320,9 +320,9 @@ python benchmark.py</pre>
           <button class="copy-btn" onclick="copyCode('c2')">复制</button>
           <h3>2. 生成抗量子钱包并加入 P2P 网格</h3>
           <pre id="c2">python aether_cli.py keygen --name my-node
-python aether_cli.py join --id my-node --port 19010 --seed 127.0.0.1:19001
-# 或使用 Docker 一键拉起多节点种子集群:
-docker compose up -d</pre>
+python aether_cli.py join --id my-node --port 19010 --seed 43.156.0.138:19001
+# 查看全球创世种子节点实时状态:
+python aether_cli.py status --node 43.156.0.138:19001</pre>
         </div>
       </div>
     </section>

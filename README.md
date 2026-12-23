@@ -57,8 +57,16 @@ python benchmark.py
 python deploy_cluster.py
 ```
 
-### Join via Docker (Public Seed Nodes)
+### Join Live Mainnet Public Seed Nodes (Singapore)
 ```bash
+# Query live Genesis Seed Node
+python aether_cli.py status --node 43.156.0.138:19001
+
+# Join the live global mesh as a permissionless witness node
+python aether_cli.py keygen --name my-node --out my_wallet.json
+python aether_cli.py join --id my-node --port 19010 --seed 43.156.0.138:19001
+
+# Or deploy your own 3-node seed cluster via Docker
 docker compose up -d
 ```
 

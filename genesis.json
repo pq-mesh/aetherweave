@@ -20,9 +20,9 @@
     "witness_weight_formula": "sqrt(merit_score)"
   },
   "default_seed_nodes": [
-    "127.0.0.1:19001",
-    "127.0.0.1:19002",
-    "127.0.0.1:19003"
+    "43.156.0.138:19001",
+    "43.156.0.138:19002",
+    "43.156.0.138:19003"
   ],
-  "genesis_root_hash": "a90096a9e0086cfd54be4fb23e9a2a47a878b2545bd5a19cb8469d972ea94a0b"
+  "genesis_root_hash": "5454d5a367e1459cf2cac326131b79bd8aa68956ee802164bc0388571d1416d4"
 }

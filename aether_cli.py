@@ -111,13 +111,13 @@ def main() -> None:
     p_join.add_argument("--id", default="community-node-1")
     p_join.add_argument("--host", default="127.0.0.1")
     p_join.add_argument("--port", type=int, default=19010)
-    p_join.add_argument("--seed", default="127.0.0.1:19001")
+    p_join.add_argument("--seed", default="43.156.0.138:19001")
     p_join.add_argument("--height", type=int, default=6)
     p_join.add_argument("--once", action="store_true", help="Connect, verify handshake, and exit (for smoke test)")
     p_join.set_defaults(func=cmd_join)
 
     p_st = sub.add_parser("status", help="Query a live AetherWeave node via TCP")
-    p_st.add_argument("--node", default="127.0.0.1:19001")
+    p_st.add_argument("--node", default="43.156.0.138:19001")
     p_st.set_defaults(func=cmd_status)
 
     args = parser.parse_args()
