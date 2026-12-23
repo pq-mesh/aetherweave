@@ -348,6 +348,23 @@ python aether_cli.py status --node 43.156.0.138:19001</pre>
       </div>
     </section>
 
+    <section id="share-hub">
+      <h2 class="sec-title">🚀 一键分享与邀请新节点入网（Share &amp; Grow the Mesh）</h2>
+      <p class="sec-sub">每一个新加入的见证节点都让网络更安全、更去中心化。点击下方按钮一键分享给全球开发者与 AI 极客：</p>
+      <div class="card">
+        <div class="cta-row" style="justify-content:flex-start;margin-bottom:14px;">
+          <a class="btn primary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Just%20found%20AetherWeave%20%26%20Aetheron%20(ATN)%20%E2%80%94%20Post-Quantum%20Causal%20Holographic%20Consensus%20with%20O(1)%20folding%20(113x%20smaller)%2C%20768-bit%20ZK%2C%204ms%20double-spend%20Poison%20Pills%20%26%20free%20MCP%20micro-payments%20for%20AI%20Agents!&url=https%3A%2F%2Fpq-mesh.github.io%2Faetherweave%2Fportal%2F">𝕏 一键分享到 X / Twitter</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fpq-mesh%2Faetherweave&t=Show%20HN%3A%20AetherWeave%20%E2%80%93%20Beyond%20linear%20blockchains%3A%20O(1)%20folding%2C%20768-bit%20ZK%2C%204ms%20poison%20pills">🟠 一键提交 Hacker News</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fpq-mesh%2Faetherweave&title=AetherWeave%3A%20Post-Quantum%20Causal%20Holographic%20Consensus%20%2B%20768-bit%20ZK%20%2B%20AI%20Agent%20Zero-Fee%20MCP">👽 一键分享到 Reddit</a>
+          <button class="btn" onclick="copyShareCard()">📋 复制全能推广卡片</button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="nodeAlias" type="text" placeholder="输入你的节点昵称 (如 satoshi-2)" style="background:#050914;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:8px;min-width:240px;" oninput="updateJoinCmd()" />
+          <code id="dynJoin" style="color:var(--emerald);font-size:0.82rem;">python aether_cli.py join --id pioneer-node --port 19010 --seed 43.156.0.138:19001</code>
+        </div>
+      </div>
+    </section>
+
     <footer>
       AetherWeave &amp; Aetheron (ATN) v1.0 · MIT Open Source · Zero Pre-Mine · Designed to be pinned permanently on IPFS.
     </footer>
@@ -356,6 +373,15 @@ python aether_cli.py status --node 43.156.0.138:19001</pre>
   <script>
     function copyCode(id) {
       navigator.clipboard.writeText(document.getElementById(id).textContent);
+    }
+    function copyShareCard() {
+      const txt = "AetherWeave & Aetheron (ATN) — 超越区块链的后量子因果全息信任协议：0%预挖、O(1)全息折叠(113×压缩)、768-bit零知识隐私、4ms双花数学毒丸 + AI Agent每日20笔免费微支付MCP。\n开源仓库: https://github.com/pq-mesh/aetherweave\n在线互动门户: https://pq-mesh.github.io/aetherweave/portal/\n新加坡公网创世种子: tcp://43.156.0.138:19001";
+      navigator.clipboard.writeText(txt);
+      alert("推广卡片已复制到剪贴板，直接粘贴发到微信/社区即可！");
+    }
+    function updateJoinCmd() {
+      const alias = (document.getElementById("nodeAlias").value || "pioneer-node").replace(/[^a-zA-Z0-9_-]/g, "");
+      document.getElementById("dynJoin").textContent = `python aether_cli.py join --id ${alias || "pioneer-node"} --port 19010 --seed 43.156.0.138:19001`;
     }
 
     const canvas = document.getElementById("simCanvas");

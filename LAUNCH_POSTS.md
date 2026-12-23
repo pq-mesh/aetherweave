@@ -1,6 +1,6 @@
 # AetherWeave v1.0 首发宣传文案包（直接复制即可发布）
 
-> 替换文案中的 `<YOUR_GITHUB_URL>` 和 `<YOUR_PAGES_URL>` 后即可直接发布。
+> 所有链接均已替换为你的真实上线地址，直接复制即可发帖！
 
 ---
 
@@ -43,8 +43,9 @@ Instead of forcing unrelated events into a global serial block queue (O(N) stora
 4. Post-quantum XMSS-WOTS+ signatures + 768-bit Pedersen commitments & Fiat-Shamir NIZK conservation/range proofs (no trusted setup).
 5. Negentropic monetary policy (0% pre-mine, 0% decay on active accounts, gentle 1.5%/yr dormancy recycling into a perpetual security pool, plus 20 zero-fee micro-txs/epoch via an included MCP server for AI agents).
 
-Repo: <YOUR_GITHUB_URL>
-Interactive Portal: <YOUR_PAGES_URL>
+Repo: https://github.com/pq-mesh/aetherweave
+Interactive Portal: https://pq-mesh.github.io/aetherweave/portal/
+Live Singapore Seed Nodes: tcp://43.156.0.138:19001..19003
 
 You can run all 11 unit + live multi-process TCP P2P tests and benchmarks in 3 seconds with just Python 3.10+.
 Open challenge: try to double-spend without triggering a Poison Pill or forge a confidential ZK transfer proof. Feedback and adversarial audits welcome!
@@ -68,8 +69,9 @@ Open challenge: try to double-spend without triggering a Poison Pill or forge a 
 4. 原生抗量子 + 768-bit 零知识隐私：XMSS-WOTS+ 哈希签名 + 无信任设置 Pedersen 同态承诺与范围证明。
 5. 超越比特币的负熵货币 Aetheron (ATN)：活跃账户 0% 衰减，休眠僵尸/丢失币 1.5%/年自动回流公共安全池，内置 MCP Server 让 AI Agent 每天免费发 20 笔零手续费隐匿微支付。
 
-GitHub 开源仓库：<YOUR_GITHUB_URL>
-在线交互门户：<YOUR_PAGES_URL>
+GitHub 开源仓库：https://github.com/pq-mesh/aetherweave
+在线交互门户：https://pq-mesh.github.io/aetherweave/portal/
+新加坡公网创世种子节点：tcp://43.156.0.138:19001 (可直接 `python aether_cli.py status` 实测)
 
 公开密码学挑战：欢迎大佬下载代码尝试绕过毒丸双花或伪造零知识证明，所有 11 项单元与真实多进程 TCP P2P 测试一行命令即可跑完！
 ```
