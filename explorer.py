@@ -163,192 +163,187 @@ EXPLORER_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherWeave v3.0 — Singapore Live Mainnet Quantum Radar</title>
+  <title>AetherWeave — Live Mainnet Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#03050a; --card:rgba(10,16,32,0.78); --bd:rgba(148,163,184,0.16); --cyan:#38bdf8; --green:#34d399; --gold:#fbbf24; --purple:#a855f7; --rose:#fb7185; --text:#f1f5f9; --muted:#94a3b8; }
+    :root {
+      --bg:#09090b; --surface:#0f0f12; --surface-2:#16161a;
+      --line:rgba(255,255,255,0.085); --line-hi:rgba(255,255,255,0.2);
+      --ink:#fafafa; --ink-2:#a1a1aa; --ink-3:#71717a;
+      --ok:#10b981; --err:#ef4444;
+      --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Inter","Segoe UI","PingFang SC",sans-serif; background:radial-gradient(ellipse at 50% -15%,#132347 0%,var(--bg) 60%); color:var(--text); min-height:100vh; padding:22px; overflow-x:hidden; }
-    .wrap { max-width:1260px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:14px 20px; border-radius:16px; background:rgba(7,11,22,0.8); backdrop-filter:blur(18px); border:1px solid var(--bd); margin-bottom:20px; }
-    h1 { font-size:1.38rem; font-weight:800; background:linear-gradient(90deg,#fff,var(--cyan),var(--purple),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .sub { color:var(--muted); font-size:0.82rem; margin-top:3px; }
-    .hdr-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-    .live-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-family:monospace; font-size:0.8rem; color:var(--green); background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.35); }
-    .dot { width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); animation:blink 1.8s infinite; }
-    .dot.off { background:var(--rose); box-shadow:0 0 12px var(--rose); animation:none; }
-    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.45;transform:scale(1.4)} }
-    .nav-btn { text-decoration:none; padding:8px 16px; border-radius:10px; font-size:0.84rem; font-weight:700; color:#050811; background:linear-gradient(135deg,#fbbf24,#f59e0b); }
+    body { font-family:var(--sans); background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+    header { border-bottom:1px solid var(--line); background:rgba(9,9,11,0.88); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
+    .hdr-in { max-width:1120px; margin:0 auto; padding:0 24px; height:58px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .brand { font-weight:600; font-size:0.92rem; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
+    .brand span { font-family:var(--mono); font-size:0.74rem; color:var(--ink-3); font-weight:400; }
+    .hdr-act { display:flex; align-items:center; gap:14px; font-family:var(--mono); font-size:0.76rem; }
+    .dot { width:6px; height:6px; border-radius:50%; background:var(--ok); display:inline-block; margin-right:6px; }
+    .dot.off { background:var(--err); }
+    .link-btn { color:var(--bg); background:var(--ink); text-decoration:none; padding:6px 13px; border-radius:5px; font-family:var(--sans); font-weight:500; font-size:0.82rem; }
+    .link-btn:hover { background:#e4e4e7; }
 
-    .top-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:20px; }
-    @media (max-width:920px){ .top-grid{ grid-template-columns:1fr; } }
+    .wrap { max-width:1120px; margin:0 auto; padding:36px 24px 64px; }
+    .top-split { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; margin-bottom:24px; }
+    @media (max-width:860px){ .top-split{ grid-template-columns:1fr; } }
 
-    .card { background:var(--card); backdrop-filter:blur(16px); border:1px solid var(--bd); border-radius:18px; padding:20px; position:relative; overflow:hidden; }
-    .card h2 { font-size:1.02rem; font-weight:700; display:flex; align-items:center; gap:8px; margin-bottom:10px; }
-    #radarCanvas { width:100%; height:270px; background:radial-gradient(circle at 50% 50%,#0b152c 0%,#03060e 100%); border-radius:12px; border:1px solid rgba(56,189,248,0.2); display:block; }
+    .panel { border:1px solid var(--line); border-radius:8px; background:var(--surface); overflow:hidden; }
+    .panel-head { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:0.74rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.05em; }
+    .panel-body { padding:18px 16px; }
+    canvas#topo { width:100%; height:236px; display:block; background:var(--bg); }
 
-    .node-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:20px; }
-    .node-card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:18px; transition:border-color 0.2s,transform 0.2s; }
-    .node-card:hover { border-color:rgba(56,189,248,0.45); transform:translateY(-2px); }
-    .kv { font-size:0.82rem; color:var(--muted); line-height:1.8; margin-top:10px; font-family:monospace; }
-    .kv b { color:var(--text); }
+    .faucet-row { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+    input { flex:1; min-width:180px; height:38px; background:var(--bg); border:1px solid var(--line-hi); color:var(--ink); padding:0 12px; border-radius:5px; font-family:var(--mono); font-size:0.8rem; }
+    button { height:38px; padding:0 16px; border-radius:5px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font-family:var(--sans); font-weight:500; font-size:0.84rem; cursor:pointer; }
+    button:hover { background:#e4e4e7; }
+    pre { background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:12px; font-family:var(--mono); font-size:0.75rem; color:#d4d4d8; max-height:150px; overflow:auto; line-height:1.55; }
 
-    .faucet-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
-    input { flex:1; min-width:200px; background:#03060e; border:1px solid var(--bd); color:#fff; padding:11px 14px; border-radius:10px; font-family:monospace; font-size:0.86rem; }
-    button { background:linear-gradient(135deg,#0ea5e9,#7c3aed); color:#fff; border:none; padding:11px 18px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.86rem; box-shadow:0 6px 24px rgba(124,58,237,0.35); }
-    button:hover { filter:brightness(1.1); }
-    pre { background:#02040a; border:1px solid var(--bd); border-radius:12px; padding:14px; font-size:0.78rem; color:#93c5fd; margin-top:12px; max-height:185px; overflow:auto; font-family:"Cascadia Code",Consolas,monospace; }
+    table { width:100%; border-collapse:collapse; font-family:var(--mono); font-size:0.8rem; }
+    th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); }
+    th { font-size:0.72rem; color:var(--ink-3); font-weight:500; text-transform:uppercase; letter-spacing:0.05em; background:var(--bg); }
+    td { color:var(--ink-2); font-variant-numeric:tabular-nums; }
+    td strong { color:var(--ink); font-weight:500; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>AetherWeave v3.0 · 新加坡主网量子雷达指挥中心</h1>
-        <div class="sub">Live 3-Node Post-Quantum SQLite WAL Mesh (`43.156.0.138:19001..19003`) · 实时拓扑心跳 · 768-bit 零知识交易实测</div>
+  <header>
+    <div class="hdr-in">
+      <div class="brand">AetherWeave <span>Singapore Mainnet / 43.156.0.138</span></div>
+      <div class="hdr-act">
+        <span><span class="dot"></span><span id="syncTime">syncing...</span></span>
+        <a class="link-btn" href="/pioneer">Pioneer Credential</a>
       </div>
-      <div class="hdr-right">
-        <div class="live-badge"><span class="dot"></span><span id="syncTime">SYNCING...</span></div>
-        <a class="nav-btn" href="/pioneer">🏆 免费铸造创世先驱证书</a>
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="top-grid">
-      <div class="card">
-        <h2>🛰️ 新加坡 3 节点实时量子拓扑雷达 (60fps Live Mesh)</h2>
-        <canvas id="radarCanvas" width="680" height="270"></canvas>
+  <main class="wrap">
+    <div class="top-split">
+      <div class="panel">
+        <div class="panel-head"><span>Mesh Topology · 3-Node Consensus</span><span>SQLite WAL</span></div>
+        <canvas id="topo" width="560" height="236"></canvas>
       </div>
-      <div class="card">
-        <h2>🛡️ 实时 768-bit 零知识水龙头 (真上链 · 0 手续费)</h2>
-        <p style="font-size:0.82rem;color:var(--muted);">输入抗量子地址或代号，点击即刻在新加坡 3 个公网节点上完成真实零知识证明与 O(1) 全息折叠（10 秒冷却）：</p>
-        <div class="faucet-bar">
-          <input id="addrIn" placeholder="atn1_your_agent_or_wallet" value="atn1_live_explorer" />
-          <button onclick="sendFaucet()">⚡ 发射真实 ZK 交易</button>
+      <div class="panel">
+        <div class="panel-head"><span>Live 768-bit ZK Faucet</span><span>0 ATN Fee · 10s Cooldown</span></div>
+        <div class="panel-body">
+          <p style="font-size:0.84rem;color:var(--ink-2);">Execute a real confidential Pedersen NIZK transition across all three Singapore witness nodes.</p>
+          <div class="faucet-row">
+            <input id="addrIn" placeholder="atn1_address_or_alias" value="atn1_verifier" />
+            <button onclick="sendFaucet()">Submit ZK Tx</button>
+          </div>
+          <pre id="txOut">ready: awaiting transaction</pre>
         </div>
-        <pre id="txOut">&gt; Ready. Click button to execute a real 768-bit ZK transition across all 3 Singapore nodes.</pre>
       </div>
     </div>
 
-    <div class="node-grid" id="nodeGrid"></div>
-  </div>
-  <script>
-    const rc = document.getElementById("radarCanvas");
-    const rctx = rc.getContext("2d");
-    const nPos = [
-      { id: "node-0", x: 340, y: 58, online: true },
-      { id: "node-1", x: 145, y: 215, online: true },
-      { id: "node-2", x: 535, y: 215, online: true }
-    ];
-    let beams = [], rings = [], angle = 0;
+    <div class="panel">
+      <div class="panel-head"><span>Active Witness Nodes</span><span>TCP P2P</span></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Node</th>
+              <th>Endpoint</th>
+              <th>Status</th>
+              <th>Uptime</th>
+              <th>PQ Pubkey</th>
+              <th>ZK Txs</th>
+              <th>Reward Address</th>
+            </tr>
+          </thead>
+          <tbody id="nodeRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
 
-    function spawnBeam(a, b, color = "#38bdf8") {
-      beams.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: 0, color });
-    }
+  <script>
+    const c = document.getElementById("topo");
+    const ctx = c.getContext("2d");
+    const nodes = [
+      { id: "node-0", x: 280, y: 50, ok: true },
+      { id: "node-1", x: 130, y: 186, ok: true },
+      { id: "node-2", x: 430, y: 186, ok: true }
+    ];
+    let packets = [], ripples = [];
+
     setInterval(() => {
       const i = Math.floor(Math.random() * 3), j = (i + 1 + Math.floor(Math.random() * 2)) % 3;
-      if (nPos[i].online && nPos[j].online) spawnBeam(nPos[i], nPos[j], "#38bdf8");
-    }, 650);
+      if (nodes[i].ok && nodes[j].ok) packets.push({ a: nodes[i], b: nodes[j], t: 0, hi: false });
+    }, 900);
 
-    function drawRadar() {
-      rctx.clearRect(0, 0, rc.width, rc.height);
-      angle += 0.015;
-
-      // Radar rings & sweep
-      rctx.save();
-      rctx.translate(340, 145);
-      [48, 92, 136].forEach(r => {
-        rctx.strokeStyle = "rgba(56,189,248,0.1)";
-        rctx.lineWidth = 1;
-        rctx.beginPath(); rctx.arc(0, 0, r, 0, Math.PI * 2); rctx.stroke();
-      });
-      rctx.rotate(angle);
-      const sg = rctx.createLinearGradient(0, 0, 140, 0);
-      sg.addColorStop(0, "rgba(56,189,248,0.22)");
-      sg.addColorStop(1, "rgba(56,189,248,0)");
-      rctx.fillStyle = sg;
-      rctx.beginPath(); rctx.moveTo(0, 0); rctx.arc(0, 0, 136, 0, 0.55); rctx.closePath(); rctx.fill();
-      rctx.restore();
-
-      // Static triangle links
-      rctx.strokeStyle = "rgba(56,189,248,0.22)";
-      rctx.lineWidth = 1.5;
+    function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1;
       for (let i = 0; i < 3; i++) {
-        const a = nPos[i], b = nPos[(i + 1) % 3];
-        rctx.beginPath(); rctx.moveTo(a.x, a.y); rctx.lineTo(b.x, b.y); rctx.stroke();
+        const a = nodes[i], b = nodes[(i + 1) % 3];
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
-
-      // Live photon beams
-      beams = beams.filter(b => b.t < 1);
-      beams.forEach(b => {
-        b.t += 0.032;
-        const x = b.x1 + (b.x2 - b.x1) * b.t;
-        const y = b.y1 + (b.y2 - b.y1) * b.t;
-        rctx.save();
-        rctx.shadowColor = b.color; rctx.shadowBlur = 14;
-        rctx.fillStyle = "#fff";
-        rctx.beginPath(); rctx.arc(x, y, 4.5, 0, Math.PI * 2); rctx.fill();
-        rctx.restore();
+      packets = packets.filter(p => p.t < 1);
+      packets.forEach(p => {
+        p.t += 0.025;
+        const x = p.a.x + (p.b.x - p.a.x) * p.t;
+        const y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = p.hi ? "#10b981" : "#fafafa";
+        ctx.beginPath(); ctx.arc(x, y, p.hi ? 3.5 : 2.2, 0, Math.PI * 2); ctx.fill();
       });
-
-      // Shockwave rings on ZK finality
-      rings = rings.filter(r => r.a > 0.02);
-      rings.forEach(r => {
-        rctx.strokeStyle = `rgba(251,191,36,${r.a})`;
-        rctx.lineWidth = 2.5;
-        rctx.beginPath(); rctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); rctx.stroke();
-        r.r += 2.8; r.a *= 0.94;
+      ripples = ripples.filter(r => r.a > 0.02);
+      ripples.forEach(r => {
+        ctx.strokeStyle = `rgba(16,185,129,${r.a})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
+        r.r += 1.8; r.a *= 0.94;
       });
-
-      // Draw 3 Singapore nodes
-      nPos.forEach(n => {
-        const col = n.online ? "#34d399" : "#fb7185";
-        rctx.save();
-        rctx.shadowColor = col; rctx.shadowBlur = 18;
-        rctx.fillStyle = "#081022";
-        rctx.strokeStyle = col;
-        rctx.lineWidth = 2.5;
-        rctx.beginPath(); rctx.arc(n.x, n.y, 20, 0, Math.PI * 2); rctx.fill(); rctx.stroke();
-        rctx.restore();
-        rctx.fillStyle = "#fff";
-        rctx.font = "bold 11px monospace";
-        rctx.textAlign = "center";
-        rctx.fillText(n.id, n.x, n.y + 4);
+      nodes.forEach(n => {
+        ctx.fillStyle = "#09090b";
+        ctx.strokeStyle = n.ok ? "rgba(255,255,255,0.45)" : "#ef4444";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(n.x, n.y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = n.ok ? "#10b981" : "#ef4444";
+        ctx.beginPath(); ctx.arc(n.x, n.y, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#a1a1aa";
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(n.id, n.x, n.y + 30);
       });
-      requestAnimationFrame(drawRadar);
+      requestAnimationFrame(draw);
     }
-    drawRadar();
+    draw();
 
     async function load() {
       const r = await fetch("/api/mainnet");
       const d = await r.json();
-      document.getElementById("syncTime").textContent = `ONLINE ${d.online_nodes}/${d.total_nodes} · ${d.timestamp_utc}`;
+      document.getElementById("syncTime").textContent = `${d.online_nodes}/${d.total_nodes} online · ${d.timestamp_utc}`;
       const list = Object.values(d.nodes);
-      list.forEach((n, idx) => { if (nPos[idx]) nPos[idx].online = !!n.ok; });
-      document.getElementById("nodeGrid").innerHTML = list.map(n => `
-        <div class="node-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong><span class="dot ${n.ok?'':'off'}" style="display:inline-block;margin-right:8px;"></span>${n.node_id}</strong>
-            <span style="color:var(--cyan);font-family:monospace;font-size:0.78rem;">tcp://43.156.0.138:${n.port || '?'}</span>
-          </div>
-          <div class="kv">
-            UPTIME   : <b>${n.uptime_sec ?? 0}s</b> · PEERS: <b>${n.known_peers ?? 0}</b><br/>
-            PQ PUBKEY: <b>${n.pubkey || '-'}</b><br/>
-            ZK TXS   : <b style="color:var(--green)">${n.zk_tx_count ?? 0}</b> · POISON PILLS: <b style="color:var(--rose)">${n.poison_pills ?? 0}</b><br/>
-            REWARD   : <b style="color:var(--gold)">${n.reward_address ? n.reward_address.slice(0,22)+'...' : '-'}</b>
-          </div>
-        </div>
+      list.forEach((n, i) => { if (nodes[i]) nodes[i].ok = !!n.ok; });
+      document.getElementById("nodeRows").innerHTML = list.map(n => `
+        <tr>
+          <td><strong>${n.node_id}</strong></td>
+          <td>43.156.0.138:${n.port || '?'}</td>
+          <td><span class="dot ${n.ok?'':'off'}"></span>${n.ok ? 'ONLINE' : 'OFFLINE'}</td>
+          <td>${n.uptime_sec ?? 0}s</td>
+          <td>${n.pubkey || '-'}</td>
+          <td><strong>${n.zk_tx_count ?? 0}</strong></td>
+          <td>${n.reward_address ? n.reward_address.slice(0,22)+'...' : '-'}</td>
+        </tr>
       `).join("");
     }
     async function sendFaucet() {
-      const addr = document.getElementById("addrIn").value || "atn1_live_explorer";
-      document.getElementById("txOut").textContent = "> Generating 768-bit Pedersen ZK proof & collecting 3/3 Singapore witness votes...";
-      for (let i = 0; i < 3; i++) spawnBeam(nPos[i], nPos[(i + 1) % 3], "#fbbf24");
+      const addr = document.getElementById("addrIn").value || "atn1_verifier";
+      document.getElementById("txOut").textContent = "proving: generating 768-bit Pedersen NIZK & collecting 3/3 witness votes...";
+      for (let i = 0; i < 3; i++) packets.push({ a: nodes[i], b: nodes[(i + 1) % 3], t: 0, hi: true });
       const r = await fetch("/api/faucet", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({recipient: addr})
       });
       const res = await r.json();
-      if (res.ok) nPos.forEach(n => rings.push({ x: n.x, y: n.y, r: 22, a: 1.0 }));
+      if (res.ok) nodes.forEach(n => ripples.push({ x: n.x, y: n.y, r: 18, a: 0.9 }));
       document.getElementById("txOut").textContent = JSON.stringify(res, null, 2);
       load();
     }
@@ -364,54 +359,58 @@ PIONEER_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherWeave — 免费铸造你的全球后量子创世先驱证书 (Zero-Login)</title>
+  <title>AetherWeave — Genesis Pioneer Credential</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#050811; --card:#0c1427; --bd:#1e2f52; --cyan:#38bdf8; --green:#34d399; --gold:#fbbf24; --purple:#c084fc; --text:#e2e8f0; --muted:#94a3b8; }
+    :root { --bg:#09090b; --surface:#0f0f12; --line:rgba(255,255,255,0.09); --line-hi:rgba(255,255,255,0.22); --ink:#fafafa; --ink-2:#a1a1aa; --ink-3:#71717a; --ok:#10b981; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Segoe UI","PingFang SC",sans-serif; background:radial-gradient(ellipse at top,#18274d,var(--bg) 62%); color:var(--text); min-height:100vh; padding:26px 18px; }
-    .wrap { max-width:980px; margin:0 auto; text-align:center; }
-    .tag { display:inline-block; padding:5px 14px; border-radius:999px; font-size:0.78rem; font-weight:700; color:var(--gold); background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.4); margin-bottom:14px; }
-    h1 { font-size:clamp(1.7rem,4vw,2.6rem); background:linear-gradient(90deg,#fff,var(--cyan),var(--purple),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:10px; }
-    p.sub { color:var(--muted); font-size:0.95rem; max-width:680px; margin:0 auto 24px; }
-    .box { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:22px; margin-bottom:22px; }
-    .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-    input { flex:1; min-width:240px; max-width:420px; background:#050914; border:1px solid var(--bd); color:#fff; padding:12px 16px; border-radius:10px; font-size:0.95rem; }
-    button { background:linear-gradient(135deg,#0284c7,#7c3aed); color:#fff; border:none; padding:12px 22px; border-radius:10px; font-weight:700; font-size:0.95rem; cursor:pointer; }
-    button.gold { background:linear-gradient(135deg,#d97706,#f59e0b); color:#050811; }
-    button.ghost { background:#12203b; border:1px solid var(--bd); color:var(--text); }
-    #status { margin-top:12px; font-family:monospace; font-size:0.84rem; color:var(--green); min-height:22px; }
-    canvas { width:100%; max-width:920px; border-radius:14px; border:1px solid var(--bd); box-shadow:0 20px 50px rgba(0,0,0,0.6); display:none; margin:18px auto 14px; }
-    .actions { display:none; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
+    body { font-family:"Inter",-apple-system,"PingFang SC",sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding:48px 20px; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:860px; margin:0 auto; }
+    .meta { font-family:"JetBrains Mono",monospace; font-size:0.74rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:500; letter-spacing:-0.035em; margin-bottom:12px; }
+    p.sub { color:var(--ink-2); font-size:0.94rem; max-width:600px; margin-bottom:32px; }
+    .panel { border:1px solid var(--line); border-radius:8px; background:var(--surface); padding:24px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    input { flex:1; min-width:220px; height:42px; background:var(--bg); border:1px solid var(--line-hi); color:var(--ink); padding:0 14px; border-radius:5px; font-family:"JetBrains Mono",monospace; font-size:0.84rem; }
+    button { height:42px; padding:0 18px; border-radius:5px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); font-weight:500; font-size:0.86rem; cursor:pointer; }
+    button:hover { background:#e4e4e7; }
+    button.ghost { background:transparent; color:var(--ink); border-color:var(--line-hi); }
+    button.ghost:hover { background:#18181b; }
+    #status { margin-top:14px; font-family:"JetBrains Mono",monospace; font-size:0.78rem; color:var(--ink-2); }
+    canvas { width:100%; border-radius:6px; border:1px solid var(--line-hi); display:none; margin:24px 0 16px; }
+    .actions { display:none; gap:10px; flex-wrap:wrap; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="tag">ZERO-LOGIN · LIVE SINGAPORE MAINNET · 768-BIT ZK PROOF</div>
-    <h1>免费铸造你的「后量子创世先驱证书」</h1>
-    <p class="sub">无需注册、无需登录、0 手续费。输入你的名字或极客代号，1 秒在新加坡 3 节点公网主网上真实完成一笔 768-bit 零知识全息折叠交易，领取全球唯一递增编号与高清全息身份海报！</p>
+    <div class="meta">Zero-Login · Live Singapore Mainnet · 768-bit Pedersen NIZK</div>
+    <h1>Genesis Pioneer Credential</h1>
+    <p class="sub">Enter an identifier to execute a real 768-bit zero-knowledge transition on the Singapore 3-node mainnet and render your verifiable O(1) credential card.</p>
 
-    <div class="box">
+    <div class="panel">
       <div class="row">
-        <input id="nick" maxlength="28" placeholder="输入你的昵称 / 代号 (如 Satoshi_2026)" />
-        <button id="mintBtn" onclick="mintPioneer()">⚡ 1 秒免登录铸造创世证书</button>
+        <input id="nick" maxlength="28" placeholder="identifier (e.g. pq-mesh)" />
+        <button id="mintBtn" onclick="mintPioneer()">Mint Credential</button>
       </div>
-      <div id="status">主网就绪：新加坡 3 节点 SQLite WAL 持久化集群实时在线。</div>
+      <div id="status">mainnet.ready: 3 Singapore witness nodes online</div>
       <canvas id="certCanvas" width="1200" height="675"></canvas>
       <div class="actions" id="actionBar">
-        <button class="gold" onclick="downloadCert()">⬇️ 下载高清 PNG 证书海报</button>
-        <button class="ghost" onclick="shareX()">𝕏 一键发 X 炫耀我的先驱编号</button>
-        <button class="ghost" onclick="window.location.href='/'">🌐 查看主网实时浏览器</button>
+        <button onclick="downloadCert()">Download PNG</button>
+        <button class="ghost" onclick="shareX()">Share on X</button>
+        <button class="ghost" onclick="window.location.href='/'">Back to Explorer</button>
       </div>
     </div>
   </div>
   <script>
     let lastMint = null;
     async function mintPioneer() {
-      const nick = (document.getElementById("nick").value || "Anonymous_Pioneer").trim();
+      const nick = (document.getElementById("nick").value || "anonymous").trim();
       const btn = document.getElementById("mintBtn");
       const st = document.getElementById("status");
       btn.disabled = true;
-      st.textContent = "正在新加坡 3 节点主网上生成 768-bit 零知识证明并完成 O(1) 全息折叠...";
+      st.textContent = "proving: generating 768-bit ZK proof & collecting 3/3 witness votes...";
       try {
         const r = await fetch("/api/faucet", {
           method: "POST",
@@ -420,15 +419,15 @@ PIONEER_HTML = """<!DOCTYPE html>
         });
         const data = await r.json();
         if (!data.ok) {
-          st.textContent = "提示：" + (data.error || "请等待 10 秒冷却后再试");
+          st.textContent = "error: " + (data.error || "wait 10s cooldown");
           btn.disabled = false;
           return;
         }
         lastMint = { nick, version: data.version, digest: data.fold_digest, votes: data.votes, bytes: data.proof_bytes };
         renderCertificate(lastMint);
-        st.textContent = `🎉 铸造成功！你是全球第 #${String(data.version).padStart(4,'0')} 号后量子创世先驱（3/3 节点见证通过，全息证明 ${data.proof_bytes} B）`;
+        st.textContent = `finalized: PIONEER #${String(data.version).padStart(4,'0')} · ${data.votes}/3 witnesses · ${data.proof_bytes} B O(1) proof`;
       } catch (e) {
-        st.textContent = "网络请求失败：" + e;
+        st.textContent = "network error: " + e;
       }
       btn.disabled = false;
     }
@@ -439,80 +438,53 @@ PIONEER_HTML = """<!DOCTYPE html>
       c.style.display = "block";
       document.getElementById("actionBar").style.display = "flex";
 
-      // Deep space background
-      const g = ctx.createLinearGradient(0, 0, 1200, 675);
-      g.addColorStop(0, "#050914");
-      g.addColorStop(0.5, "#0d1833");
-      g.addColorStop(1, "#060b18");
-      ctx.fillStyle = g;
+      ctx.fillStyle = "#09090b";
       ctx.fillRect(0, 0, 1200, 675);
 
-      // Subtle holographic grid
-      ctx.strokeStyle = "rgba(56,189,248,0.08)";
+      // Minimal Swiss hairline frame & grid
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
       ctx.lineWidth = 1;
-      for (let x = 0; x < 1200; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 675); ctx.stroke(); }
-      for (let y = 0; y < 675; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
+      ctx.strokeRect(36, 36, 1128, 603);
+      ctx.beginPath(); ctx.moveTo(36, 116); ctx.lineTo(1164, 116); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(36, 560); ctx.lineTo(1164, 560); ctx.stroke();
 
-      // Glowing border
-      const bg = ctx.createLinearGradient(0, 0, 1200, 675);
-      bg.addColorStop(0, "#38bdf8");
-      bg.addColorStop(0.5, "#c084fc");
-      bg.addColorStop(1, "#34d399");
-      ctx.strokeStyle = bg;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(28, 28, 1144, 619);
+      ctx.fillStyle = "#71717a";
+      ctx.font = "16px 'JetBrains Mono', monospace";
+      ctx.fillText("AETHERWEAVE PROTOCOL · POST-QUANTUM CAUSAL STATE CREDENTIAL", 68, 84);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#10b981";
+      ctx.fillText("VERIFIED ON MAINNET SG-3", 1132, 84);
+      ctx.textAlign = "left";
 
-      // Emblem on right
-      ctx.save();
-      ctx.translate(970, 290);
-      ctx.strokeStyle = "rgba(56,189,248,0.5)";
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(0, 0, 125, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "rgba(192,132,252,0.7)";
-      ctx.beginPath(); ctx.moveTo(-80, -90); ctx.lineTo(80, 90); ctx.lineTo(-80, 90); ctx.lineTo(80, -90); ctx.closePath(); ctx.stroke();
-      ctx.fillStyle = "#34d399";
-      ctx.font = "bold 22px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("O(1) VERIFIED", 0, 8);
-      ctx.restore();
+      ctx.fillStyle = "#71717a";
+      ctx.font = "18px 'JetBrains Mono', monospace";
+      ctx.fillText("CREDENTIAL INDEX", 68, 182);
 
-      // Header & Title
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "bold 20px monospace";
-      ctx.fillText("AETHERWEAVE & AETHERON (ATN) · POST-QUANTUM MAINNET", 72, 95);
+      ctx.fillStyle = "#fafafa";
+      ctx.font = "500 62px 'JetBrains Mono', monospace";
+      ctx.fillText(`#${String(m.version).padStart(4, "0")}`, 68, 250);
 
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 56px monospace";
-      ctx.fillText(`GENESIS PIONEER #${String(m.version).padStart(4, "0")}`, 72, 178);
+      ctx.fillStyle = "#71717a";
+      ctx.font = "18px 'JetBrains Mono', monospace";
+      ctx.fillText("HOLDER IDENTIFIER", 68, 318);
 
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "22px sans-serif";
-      ctx.fillText("CERTIFIED ON LIVE SINGAPORE 3-NODE SQLITE WAL MESH FOR:", 72, 236);
+      ctx.fillStyle = "#fafafa";
+      ctx.font = "500 42px 'Inter', sans-serif";
+      ctx.fillText(m.nick, 68, 372);
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 46px sans-serif";
-      ctx.fillText(m.nick, 72, 304);
+      // Spec table
+      ctx.strokeStyle = "rgba(255,255,255,0.1)";
+      ctx.strokeRect(68, 412, 1064, 114);
+      ctx.font = "16px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#a1a1aa";
+      ctx.fillText(`PROOF_SYSTEM  768-bit Pedersen NIZK + O(1) Holographic Folding (${m.bytes} B)`, 92, 452);
+      ctx.fillText(`CONSENSUS     ${m.votes}/3 Ephemeral Witnesses (Singapore SQLite WAL Mesh)`, 92, 480);
+      ctx.fillStyle = "#fafafa";
+      ctx.fillText(`FOLD_DIGEST   ${m.digest}`, 92, 508);
 
-      // Telemetry box
-      ctx.fillStyle = "rgba(5,9,20,0.75)";
-      ctx.fillRect(72, 348, 720, 195);
-      ctx.strokeStyle = "rgba(56,189,248,0.35)";
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(72, 348, 720, 195);
-
-      ctx.font = "18px monospace";
-      ctx.fillStyle = "#34d399";
-      ctx.fillText(`✓ 768-bit Pedersen Zero-Knowledge Proof : VERIFIED`, 94, 392);
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillText(`✓ Witness Quorum Consensus             : ${m.votes}/3 Singapore Nodes`, 94, 430);
-      ctx.fillText(`✓ O(1) Holographic Proof Size          : ${m.bytes} Bytes (Constant)`, 94, 468);
-      ctx.fillStyle = "#c084fc";
-      ctx.fillText(`✓ Fold Digest: ${m.digest.slice(0, 42)}...`, 94, 506);
-
-      // Footer
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "18px monospace";
-      ctx.fillText("Mint yours free (zero-login): https://pq-mesh.github.io/aetherweave/  |  GitHub: pq-mesh/aetherweave", 72, 608);
+      ctx.fillStyle = "#71717a";
+      ctx.font = "15px 'JetBrains Mono', monospace";
+      ctx.fillText("https://pq-mesh.github.io/aetherweave/   ·   github.com/pq-mesh/aetherweave", 68, 604);
     }
 
     function downloadCert() {
@@ -526,7 +498,7 @@ PIONEER_HTML = """<!DOCTYPE html>
     function shareX() {
       if (!lastMint) return;
       const num = String(lastMint.version).padStart(4, "0");
-      const text = encodeURIComponent(`Just minted my zero-login Post-Quantum Genesis Pioneer #${num} certificate on the live AetherWeave mainnet (768-bit ZK proof, ${lastMint.bytes}B O(1) folding, 0 fee)!\n\nMint yours free:`);
+      const text = encodeURIComponent(`Minted AetherWeave Pioneer #${num} on the live post-quantum mainnet (768-bit ZK proof, ${lastMint.bytes}B O(1) state folding, 0 fee):`);
       const url = encodeURIComponent("https://pq-mesh.github.io/aetherweave/");
       window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
     }
