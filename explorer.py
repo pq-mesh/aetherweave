@@ -163,79 +163,193 @@ EXPLORER_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherWeave Live Mainnet Explorer — 全球实网浏览器与零知识水龙头</title>
+  <title>AetherWeave v3.0 — Singapore Live Mainnet Quantum Radar</title>
   <style>
-    :root { --bg:#050811; --card:#0c1427; --bd:#1e2f52; --cyan:#38bdf8; --green:#34d399; --gold:#fbbf24; --purple:#c084fc; --rose:#fb7185; --text:#e2e8f0; --muted:#94a3b8; }
+    :root { --bg:#03050a; --card:rgba(10,16,32,0.78); --bd:rgba(148,163,184,0.16); --cyan:#38bdf8; --green:#34d399; --gold:#fbbf24; --purple:#a855f7; --rose:#fb7185; --text:#f1f5f9; --muted:#94a3b8; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Segoe UI","PingFang SC",sans-serif; background:radial-gradient(circle at top,#132042,var(--bg) 60%); color:var(--text); padding:22px; }
-    .wrap { max-width:1240px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--bd); padding-bottom:16px; margin-bottom:20px; }
-    h1 { font-size:1.5rem; background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .sub { color:var(--muted); font-size:0.85rem; margin-top:4px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:20px; }
-    .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:18px; }
-    .dot { width:10px; height:10px; border-radius:50%; background:var(--green); display:inline-block; margin-right:7px; box-shadow:0 0 10px var(--green); }
-    .dot.off { background:var(--rose); box-shadow:0 0 10px var(--rose); }
-    .kv { font-size:0.83rem; color:var(--muted); line-height:1.75; margin-top:8px; }
+    body { font-family:"Inter","Segoe UI","PingFang SC",sans-serif; background:radial-gradient(ellipse at 50% -15%,#132347 0%,var(--bg) 60%); color:var(--text); min-height:100vh; padding:22px; overflow-x:hidden; }
+    .wrap { max-width:1260px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding:14px 20px; border-radius:16px; background:rgba(7,11,22,0.8); backdrop-filter:blur(18px); border:1px solid var(--bd); margin-bottom:20px; }
+    h1 { font-size:1.38rem; font-weight:800; background:linear-gradient(90deg,#fff,var(--cyan),var(--purple),var(--green)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { color:var(--muted); font-size:0.82rem; margin-top:3px; }
+    .hdr-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .live-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-family:monospace; font-size:0.8rem; color:var(--green); background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.35); }
+    .dot { width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); animation:blink 1.8s infinite; }
+    .dot.off { background:var(--rose); box-shadow:0 0 12px var(--rose); animation:none; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.45;transform:scale(1.4)} }
+    .nav-btn { text-decoration:none; padding:8px 16px; border-radius:10px; font-size:0.84rem; font-weight:700; color:#050811; background:linear-gradient(135deg,#fbbf24,#f59e0b); }
+
+    .top-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:20px; }
+    @media (max-width:920px){ .top-grid{ grid-template-columns:1fr; } }
+
+    .card { background:var(--card); backdrop-filter:blur(16px); border:1px solid var(--bd); border-radius:18px; padding:20px; position:relative; overflow:hidden; }
+    .card h2 { font-size:1.02rem; font-weight:700; display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+    #radarCanvas { width:100%; height:270px; background:radial-gradient(circle at 50% 50%,#0b152c 0%,#03060e 100%); border-radius:12px; border:1px solid rgba(56,189,248,0.2); display:block; }
+
+    .node-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:20px; }
+    .node-card { background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:18px; transition:border-color 0.2s,transform 0.2s; }
+    .node-card:hover { border-color:rgba(56,189,248,0.45); transform:translateY(-2px); }
+    .kv { font-size:0.82rem; color:var(--muted); line-height:1.8; margin-top:10px; font-family:monospace; }
     .kv b { color:var(--text); }
-    .faucet-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-    input { flex:1; min-width:240px; background:#050914; border:1px solid var(--bd); color:var(--text); padding:10px 14px; border-radius:9px; font-family:monospace; }
-    button { background:linear-gradient(135deg,#0284c7,#7c3aed); color:#fff; border:none; padding:10px 18px; border-radius:9px; font-weight:700; cursor:pointer; }
-    pre { background:#04070f; border:1px solid var(--bd); border-radius:10px; padding:14px; font-size:0.8rem; color:#cbd5e1; margin-top:12px; max-height:220px; overflow:auto; }
+
+    .faucet-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+    input { flex:1; min-width:200px; background:#03060e; border:1px solid var(--bd); color:#fff; padding:11px 14px; border-radius:10px; font-family:monospace; font-size:0.86rem; }
+    button { background:linear-gradient(135deg,#0ea5e9,#7c3aed); color:#fff; border:none; padding:11px 18px; border-radius:10px; font-weight:700; cursor:pointer; font-size:0.86rem; box-shadow:0 6px 24px rgba(124,58,237,0.35); }
+    button:hover { filter:brightness(1.1); }
+    pre { background:#02040a; border:1px solid var(--bd); border-radius:12px; padding:14px; font-size:0.78rem; color:#93c5fd; margin-top:12px; max-height:185px; overflow:auto; font-family:"Cascadia Code",Consolas,monospace; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>AetherWeave v3.0 全球实网浏览器 (Singapore Live Mainnet)</h1>
-        <div class="sub">直连新加坡 3 节点 SQLite WAL 持久化公网主网 · 实时心跳监控 · 768-bit 零知识公开测试水龙头</div>
+        <h1>AetherWeave v3.0 · 新加坡主网量子雷达指挥中心</h1>
+        <div class="sub">Live 3-Node Post-Quantum SQLite WAL Mesh (`43.156.0.138:19001..19003`) · 实时拓扑心跳 · 768-bit 零知识交易实测</div>
       </div>
-      <div id="syncTime" style="font-family:monospace;font-size:0.82rem;color:var(--green);">Connecting...</div>
+      <div class="hdr-right">
+        <div class="live-badge"><span class="dot"></span><span id="syncTime">SYNCING...</span></div>
+        <a class="nav-btn" href="/pioneer">🏆 免费铸造创世先驱证书</a>
+      </div>
     </header>
 
-    <div class="grid" id="nodeGrid"></div>
-
-    <div class="card">
-      <h2 style="font-size:1.1rem;">🛡️ 公开 768-bit 零知识测试水龙头（亲测真实跨节点共识与 O(1) 全息折叠）</h2>
-      <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">输入任意抗量子地址（如 <code>atn1...</code> 或昵称），点击即可在新加坡 3 个真实节点上执行一笔 0 手续费零知识隐匿转账（每 IP 冷却 10 秒）：</p>
-      <div class="faucet-bar">
-        <input id="addrIn" placeholder="atn1_your_agent_or_wallet_address" value="atn1_visitor_demo" />
-        <button onclick="sendFaucet()">⚡ 发起真实主网 ZK 交易 (+10 ATN)</button>
+    <div class="top-grid">
+      <div class="card">
+        <h2>🛰️ 新加坡 3 节点实时量子拓扑雷达 (60fps Live Mesh)</h2>
+        <canvas id="radarCanvas" width="680" height="270"></canvas>
       </div>
-      <pre id="txOut">等待发起实网零知识交易...</pre>
+      <div class="card">
+        <h2>🛡️ 实时 768-bit 零知识水龙头 (真上链 · 0 手续费)</h2>
+        <p style="font-size:0.82rem;color:var(--muted);">输入抗量子地址或代号，点击即刻在新加坡 3 个公网节点上完成真实零知识证明与 O(1) 全息折叠（10 秒冷却）：</p>
+        <div class="faucet-bar">
+          <input id="addrIn" placeholder="atn1_your_agent_or_wallet" value="atn1_live_explorer" />
+          <button onclick="sendFaucet()">⚡ 发射真实 ZK 交易</button>
+        </div>
+        <pre id="txOut">&gt; Ready. Click button to execute a real 768-bit ZK transition across all 3 Singapore nodes.</pre>
+      </div>
     </div>
+
+    <div class="node-grid" id="nodeGrid"></div>
   </div>
   <script>
+    const rc = document.getElementById("radarCanvas");
+    const rctx = rc.getContext("2d");
+    const nPos = [
+      { id: "node-0", x: 340, y: 58, online: true },
+      { id: "node-1", x: 145, y: 215, online: true },
+      { id: "node-2", x: 535, y: 215, online: true }
+    ];
+    let beams = [], rings = [], angle = 0;
+
+    function spawnBeam(a, b, color = "#38bdf8") {
+      beams.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: 0, color });
+    }
+    setInterval(() => {
+      const i = Math.floor(Math.random() * 3), j = (i + 1 + Math.floor(Math.random() * 2)) % 3;
+      if (nPos[i].online && nPos[j].online) spawnBeam(nPos[i], nPos[j], "#38bdf8");
+    }, 650);
+
+    function drawRadar() {
+      rctx.clearRect(0, 0, rc.width, rc.height);
+      angle += 0.015;
+
+      // Radar rings & sweep
+      rctx.save();
+      rctx.translate(340, 145);
+      [48, 92, 136].forEach(r => {
+        rctx.strokeStyle = "rgba(56,189,248,0.1)";
+        rctx.lineWidth = 1;
+        rctx.beginPath(); rctx.arc(0, 0, r, 0, Math.PI * 2); rctx.stroke();
+      });
+      rctx.rotate(angle);
+      const sg = rctx.createLinearGradient(0, 0, 140, 0);
+      sg.addColorStop(0, "rgba(56,189,248,0.22)");
+      sg.addColorStop(1, "rgba(56,189,248,0)");
+      rctx.fillStyle = sg;
+      rctx.beginPath(); rctx.moveTo(0, 0); rctx.arc(0, 0, 136, 0, 0.55); rctx.closePath(); rctx.fill();
+      rctx.restore();
+
+      // Static triangle links
+      rctx.strokeStyle = "rgba(56,189,248,0.22)";
+      rctx.lineWidth = 1.5;
+      for (let i = 0; i < 3; i++) {
+        const a = nPos[i], b = nPos[(i + 1) % 3];
+        rctx.beginPath(); rctx.moveTo(a.x, a.y); rctx.lineTo(b.x, b.y); rctx.stroke();
+      }
+
+      // Live photon beams
+      beams = beams.filter(b => b.t < 1);
+      beams.forEach(b => {
+        b.t += 0.032;
+        const x = b.x1 + (b.x2 - b.x1) * b.t;
+        const y = b.y1 + (b.y2 - b.y1) * b.t;
+        rctx.save();
+        rctx.shadowColor = b.color; rctx.shadowBlur = 14;
+        rctx.fillStyle = "#fff";
+        rctx.beginPath(); rctx.arc(x, y, 4.5, 0, Math.PI * 2); rctx.fill();
+        rctx.restore();
+      });
+
+      // Shockwave rings on ZK finality
+      rings = rings.filter(r => r.a > 0.02);
+      rings.forEach(r => {
+        rctx.strokeStyle = `rgba(251,191,36,${r.a})`;
+        rctx.lineWidth = 2.5;
+        rctx.beginPath(); rctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); rctx.stroke();
+        r.r += 2.8; r.a *= 0.94;
+      });
+
+      // Draw 3 Singapore nodes
+      nPos.forEach(n => {
+        const col = n.online ? "#34d399" : "#fb7185";
+        rctx.save();
+        rctx.shadowColor = col; rctx.shadowBlur = 18;
+        rctx.fillStyle = "#081022";
+        rctx.strokeStyle = col;
+        rctx.lineWidth = 2.5;
+        rctx.beginPath(); rctx.arc(n.x, n.y, 20, 0, Math.PI * 2); rctx.fill(); rctx.stroke();
+        rctx.restore();
+        rctx.fillStyle = "#fff";
+        rctx.font = "bold 11px monospace";
+        rctx.textAlign = "center";
+        rctx.fillText(n.id, n.x, n.y + 4);
+      });
+      requestAnimationFrame(drawRadar);
+    }
+    drawRadar();
+
     async function load() {
       const r = await fetch("/api/mainnet");
       const d = await r.json();
       document.getElementById("syncTime").textContent = `ONLINE ${d.online_nodes}/${d.total_nodes} · ${d.timestamp_utc}`;
-      document.getElementById("nodeGrid").innerHTML = Object.values(d.nodes).map(n => `
-        <div class="card">
+      const list = Object.values(d.nodes);
+      list.forEach((n, idx) => { if (nPos[idx]) nPos[idx].online = !!n.ok; });
+      document.getElementById("nodeGrid").innerHTML = list.map(n => `
+        <div class="node-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong><span class="dot ${n.ok?'':'off'}"></span>${n.node_id}</strong>
-            <span style="color:var(--cyan);font-size:0.78rem;">TCP :${n.port || '?'}</span>
+            <strong><span class="dot ${n.ok?'':'off'}" style="display:inline-block;margin-right:8px;"></span>${n.node_id}</strong>
+            <span style="color:var(--cyan);font-family:monospace;font-size:0.78rem;">tcp://43.156.0.138:${n.port || '?'}</span>
           </div>
           <div class="kv">
-            在线时长: <b>${n.uptime_sec ?? 0}s</b><br/>
-            后量子公钥: <b>${n.pubkey || '-'}</b><br/>
-            已见证 ZK 隐匿交易: <b style="color:var(--green)">${n.zk_tx_count ?? 0}</b><br/>
-            毒丸拦截数: <b style="color:var(--rose)">${n.poison_pills ?? 0}</b> · 已知节点: <b>${n.known_peers ?? 0}</b><br/>
-            收款地址: <b style="color:var(--gold)">${n.reward_address ? n.reward_address.slice(0,22)+'...' : '-'}</b>
+            UPTIME   : <b>${n.uptime_sec ?? 0}s</b> · PEERS: <b>${n.known_peers ?? 0}</b><br/>
+            PQ PUBKEY: <b>${n.pubkey || '-'}</b><br/>
+            ZK TXS   : <b style="color:var(--green)">${n.zk_tx_count ?? 0}</b> · POISON PILLS: <b style="color:var(--rose)">${n.poison_pills ?? 0}</b><br/>
+            REWARD   : <b style="color:var(--gold)">${n.reward_address ? n.reward_address.slice(0,22)+'...' : '-'}</b>
           </div>
         </div>
       `).join("");
     }
     async function sendFaucet() {
-      const addr = document.getElementById("addrIn").value || "atn1_visitor";
-      document.getElementById("txOut").textContent = "正在生成 768-bit Pedersen 零知识证明并在新加坡 3 节点达成共识...";
+      const addr = document.getElementById("addrIn").value || "atn1_live_explorer";
+      document.getElementById("txOut").textContent = "> Generating 768-bit Pedersen ZK proof & collecting 3/3 Singapore witness votes...";
+      for (let i = 0; i < 3; i++) spawnBeam(nPos[i], nPos[(i + 1) % 3], "#fbbf24");
       const r = await fetch("/api/faucet", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({recipient: addr})
       });
-      document.getElementById("txOut").textContent = JSON.stringify(await r.json(), null, 2);
+      const res = await r.json();
+      if (res.ok) nPos.forEach(n => rings.push({ x: n.x, y: n.y, r: 22, a: 1.0 }));
+      document.getElementById("txOut").textContent = JSON.stringify(res, null, 2);
       load();
     }
     load();

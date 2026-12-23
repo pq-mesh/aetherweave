@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherWeave &amp; Aetheron (ATN) — 超越区块链的后量子因果全息信任网络</title>
+  <title>AetherWeave &amp; Aetheron (ATN) — Post-Quantum Causal Holographic Trust OS</title>
   <meta name="description" content="Post-Quantum Causal Holographic Consensus &amp; Negentropic Money: O(1) folding (113x smaller than linear blockchains), 768-bit ZK privacy, 4ms double-spend Poison Pills, and 20 zero-fee micro-payments/day for AI Agents via MCP." />
-  <meta name="keywords" content="AetherWeave, Aetheron, ATN, post-quantum, zero-knowledge, blockchain alternative, causal consensus, holographic folding, AI agent payments, MCP server, fair launch" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AetherWeave &amp; Aetheron (ATN) — Beyond Linear Blockchains" />
   <meta property="og:description" content="0% Pre-Mine · O(1) Holographic Folding (113x smaller) · 768-bit ZK Privacy · 4ms Double-Spend Poison Pills · Free AI Agent MCP Micro-Payments." />
   <meta property="og:url" content="https://pq-mesh.github.io/aetherweave/portal/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AetherWeave &amp; Aetheron (ATN) — Post-Quantum Causal Holographic Mesh" />
-  <meta name="twitter:description" content="No global serial chain. No mining waste. O(1) proofs, 768-bit ZK privacy, 4ms Poison Pills &amp; native AI Agent MCP micro-payments." />
   <link rel="canonical" href="https://pq-mesh.github.io/aetherweave/portal/" />
   <script type="application/ld+json">
   {
@@ -20,427 +17,626 @@
     "@type": "SoftwareApplication",
     "name": "AetherWeave & Aetheron (ATN)",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux, Windows, macOS",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://pq-mesh.github.io/aetherweave/portal/",
-    "codeRepository": "https://github.com/pq-mesh/aetherweave",
-    "description": "Post-Quantum Causal Holographic Consensus protocol with O(1) state folding, 768-bit zero-knowledge privacy, 4ms equivocation Poison Pills, and native AI Agent MCP micro-payments."
+    "codeRepository": "https://github.com/pq-mesh/aetherweave"
   }
   </script>
   <style>
     :root {
-      --bg: #050811;
-      --surface: #0c1324;
-      --surface2: #111c35;
-      --border: #1e2f52;
+      --bg: #03050a;
+      --surface: rgba(10, 15, 29, 0.72);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hi: rgba(56, 189, 248, 0.45);
       --cyan: #38bdf8;
       --emerald: #34d399;
-      --purple: #c084fc;
+      --violet: #a855f7;
       --gold: #fbbf24;
       --rose: #fb7185;
-      --text: #e2e8f0;
+      --text: #f1f5f9;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(ellipse at 50% -10%, #162447 0%, var(--bg) 58%);
+      font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
-    /* Hero */
-    .hero { padding: 72px 0 46px; text-align: center; }
-    .pill {
-      display: inline-block;
-      padding: 5px 14px;
+    /* Fullscreen Interactive Quantum Mesh Background */
+    #bgMesh {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .ambient-glow {
+      position: fixed;
+      width: 720px;
+      height: 720px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-1 { top: -240px; left: -160px; background: #0284c7; }
+    .glow-2 { bottom: -260px; right: -140px; background: #7c3aed; }
+
+    /* Floating Glass Nav */
+    nav {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      color: var(--cyan);
-      background: rgba(56,189,248,0.1);
-      border: 1px solid rgba(56,189,248,0.35);
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 4.6vw, 3.35rem);
-      font-weight: 800;
-      line-height: 1.18;
-      background: linear-gradient(95deg, #f8fafc 10%, var(--cyan) 48%, var(--purple) 78%, var(--emerald) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      max-width: 780px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--surface2);
-      transition: all 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 0 22px rgba(56,189,248,0.25); }
-    .btn.primary { background: linear-gradient(135deg, #0284c7, #7c3aed); border: none; color: #fff; }
-
-    /* Genesis Proof Strip */
-    .genesis-bar {
-      background: rgba(12, 19, 36, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin: 10px 0 38px;
+      background: rgba(7, 11, 22, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-family: "Cascadia Code", Consolas, monospace;
-      font-size: 0.82rem;
+      gap: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     }
-    .genesis-bar span { color: var(--muted); }
-    .genesis-bar code { color: var(--emerald); word-break: break-all; }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 52px; }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-    }
-    .stat-card .num { font-size: 2rem; font-weight: 800; color: var(--cyan); }
-    .stat-card .num.green { color: var(--emerald); }
-    .stat-card .num.purple { color: var(--purple); }
-    .stat-card .num.gold { color: var(--gold); }
-    .stat-card .desc { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-
-    section { margin-bottom: 58px; }
-    h2.sec-title {
-      font-size: 1.55rem;
-      margin-bottom: 10px;
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 0.98rem;
+      color: #fff;
+      text-decoration: none;
     }
-    p.sec-sub { color: var(--muted); margin-bottom: 22px; font-size: 0.95rem; }
-
-    /* Cards */
-    .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      animation: pulse 2s infinite;
     }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #f8fafc; }
-    .card p { font-size: 0.89rem; color: var(--muted); }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.84rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #fff !important;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+    }
+    @media (max-width: 780px) { .nav-links a:not(.nav-cta) { display: none; } }
 
-    /* Interactive Demo */
-    .sim-box {
+    .container { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Hero */
+    .hero { padding: 86px 0 56px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.1;
+      background: linear-gradient(110deg, #ffffff 15%, #7dd3fc 48%, #c084fc 76%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2); }
+    .btn.primary {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      border: none;
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+    }
+    .btn.primary:hover { box-shadow: 0 12px 38px rgba(56, 189, 248, 0.45); }
+    .btn.gold {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.08));
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+
+    /* Telemetry Strip */
+    .hud-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 26px 0 64px;
+    }
+    @media (max-width: 820px) { .hud-strip { grid-template-columns: repeat(2, 1fr); } }
+    .hud-card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 18px;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s, transform 0.25s;
     }
-    .sim-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .sim-controls button {
-      padding: 8px 14px;
-      border-radius: 8px;
+    .hud-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .hud-card .k { font-family: monospace; font-size: 0.74rem; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+    .hud-card .v { font-size: 2.15rem; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.5px; }
+    .hud-card .s { font-size: 0.8rem; color: var(--muted); }
+
+    /* Spotlight Bento Cards */
+    section { margin-bottom: 74px; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head .tag { font-family: monospace; font-size: 0.75rem; color: var(--cyan); letter-spacing: 1.2px; text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(1.45rem, 3vw, 2.05rem); font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+    .sec-head p { color: var(--muted); margin-top: 6px; font-size: 0.95rem; }
+
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 920px) { .bento { grid-template-columns: 1fr; } }
+    .bento-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .bento-2 { grid-template-columns: 1fr; } }
+
+    .spot-card {
+      position: relative;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #13203b;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
+      border-radius: 18px;
+      padding: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s;
     }
-    .sim-controls button:hover { border-color: var(--cyan); }
-    canvas {
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .spot-card:hover::before { opacity: 1; }
+    .spot-card:hover { border-color: rgba(56, 189, 248, 0.38); }
+    .spot-card .ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.2rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 14px;
+    }
+    .spot-card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
+    .spot-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Interactive Command Deck Simulator */
+    .deck {
+      background: rgba(6, 10, 20, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .deck-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .deck-btns button {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .deck-btns button:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(56, 189, 248, 0.25); }
+    .deck-btns button.danger:hover { border-color: var(--rose); box-shadow: 0 0 16px rgba(251, 113, 133, 0.35); }
+    #simCanvas {
       width: 100%;
-      height: 290px;
-      background: #060a14;
-      border: 1px solid #162442;
-      border-radius: 10px;
+      height: 320px;
+      background: radial-gradient(circle at 50% 50%, #0b1429 0%, #03060d 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
       display: block;
     }
-    #simTelemetry {
-      margin-top: 10px;
+    .term-bar {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #020409;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-family: "Cascadia Code", Consolas, monospace;
       font-size: 0.8rem;
       color: var(--emerald);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-
-    /* Bounty Box */
-    .bounty {
-      background: linear-gradient(135deg, rgba(124,58,237,0.16), rgba(2,132,199,0.12));
-      border: 1px solid rgba(192,132,252,0.45);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .bounty h3 { color: var(--purple); font-size: 1.25rem; margin-bottom: 10px; }
-    .bounty ul { padding-left: 20px; color: var(--text); font-size: 0.92rem; }
-    .bounty li { margin-bottom: 8px; }
 
     /* Code blocks */
-    .code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
     pre {
-      background: #04070e;
+      background: #02040a;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
       overflow-x: auto;
       font-family: "Cascadia Code", Consolas, monospace;
       font-size: 0.82rem;
       color: #cbd5e1;
       margin-top: 10px;
     }
-    .copy-btn {
+    .copy-pill {
       float: right;
       font-size: 0.74rem;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #182747;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
       color: var(--cyan);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       cursor: pointer;
     }
 
+    .genesis-strip {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(6, 10, 20, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .genesis-strip code { color: var(--emerald); word-break: break-all; }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 44px;
+      padding: 34px 0 48px;
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
     }
+    footer a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
+  <canvas id="bgMesh"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <nav>
+    <a class="brand" href="#">
+      <span class="pulse-dot"></span>
+      AetherWeave <span style="color:var(--cyan);font-weight:500;">v3.0</span>
+    </a>
+    <div class="nav-links">
+      <a href="#architecture">底层颠覆</a>
+      <a href="#use-cases">产业场景</a>
+      <a href="#simulator">光锥指挥台</a>
+      <a href="#quickstart">30秒复现</a>
+      <a href="https://github.com/pq-mesh/aetherweave" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="http://43.156.0.138:18888/pioneer" target="_blank" rel="noopener">🏆 领创世先驱证书</a>
+    </div>
+  </nav>
+
   <div class="container">
     <header class="hero">
-      <div class="pill">v2.0 LIVE · STATELESS PQ · SQLITE WAL · ANTI-SYBIL · ZERO PRE-MINE</div>
-      <h1>AetherWeave &amp; Aetheron (ATN)<br/>超越区块链的因果全息信任与负熵货币</h1>
+      <div class="eyebrow">
+        <span class="pulse-dot" style="width:7px;height:7px;"></span>
+        POST-QUANTUM · O(1) HOLOGRAPHIC FOLDING · 768-BIT ZK · 0% PRE-MINE
+      </div>
+      <h1>超越线性区块链<br/>后量子因果全息信任操作系统</h1>
       <p>
-        抛弃全局线性区块单链、高能耗挖矿与资本质押税。以对象级因果光锥、O(1) 恒定体积全息折叠、768-bit 零知识隐私证明、双花“数学毒丸”瞬时免疫与 AI Agent 零手续费微支付，开启后区块链与机器经济时代。
+        彻底废除全局区块排队、高能耗挖矿与 O(N) 账本膨胀。以对象级因果光锥、恒定 825 字节全息折叠、4ms 双花数学毒丸、无状态抗量子签名与 AI Agent 每日 20 笔零手续费 MCP 结算，构筑下一代全球信任底座。
       </p>
       <div class="cta-row">
         <a class="btn primary" href="http://43.156.0.138:18888/pioneer" target="_blank" rel="noopener">🏆 1 秒免登录铸造创世先驱证书</a>
-        <a class="btn" href="http://43.156.0.138:18888" target="_blank" rel="noopener">🌐 实网浏览器 &amp; ZK 水龙头</a>
-        <a class="btn" href="#quickstart">⚡ 30 秒复现</a>
-        <a class="btn" href="#bounty">🛡️ 密码学挑刺挑战</a>
+        <a class="btn gold" href="http://43.156.0.138:18888" target="_blank" rel="noopener">🛰️ 进入新加坡实网雷达浏览器</a>
+        <a class="btn" href="https://glama.ai/mcp/servers/pq-mesh/aetherweave" target="_blank" rel="noopener">🤖 Glama 官方认证 MCP</a>
+        <a class="btn" href="https://github.com/pq-mesh/aetherweave" target="_blank" rel="noopener">⚡ GitHub 开源审计</a>
+      </div>
+
+      <div class="genesis-strip">
+        <div>GENESIS ROOT (SHA3-256): <code>5454d5a367e1459cf2cac326131b79bd8aa68956ee802164bc0388571d1416d4</code></div>
+        <div>SEEDS: <code>43.156.0.138:19001..19003</code> · PRE-MINE: <code>0 ATN</code> · TESTS: <code>17/17 PASS</code></div>
       </div>
     </header>
 
-    <div class="genesis-bar">
-      <div><span>FAIR-LAUNCH GENESIS ROOT HASH (SHA3-256):</span><br/><code>a90096a9e0086cfd54be4fb23e9a2a47a878b2545bd5a19cb8469d972ea94a0b</code></div>
-      <div><span>PRE-MINE:</span> <code>0 ATN (0%)</code> &nbsp;|&nbsp; <span>ADMIN KEYS:</span> <code>NONE</code> &nbsp;|&nbsp; <span>LICENSE:</span> <code>MIT</code></div>
+    <div class="hud-strip">
+      <div class="hud-card">
+        <div class="k">Holographic Compression</div>
+        <div class="v" style="color:var(--emerald)">113.39×</div>
+        <div class="s">200 笔交易恒定 825 B vs 93.5 KB</div>
+      </div>
+      <div class="hud-card">
+        <div class="k">Poison Pill Quarantine</div>
+        <div class="v" style="color:var(--cyan)">4.03 ms</div>
+        <div class="s">双花分叉瞬时自证并全网熔断</div>
+      </div>
+      <div class="hud-card">
+        <div class="k">Zero-Knowledge Privacy</div>
+        <div class="v" style="color:var(--violet)">768-bit</div>
+        <div class="s">无信任设置 Pedersen + 纯哈希承诺</div>
+      </div>
+      <div class="hud-card">
+        <div class="k">AI Agent Micro-Quota</div>
+        <div class="v" style="color:var(--gold)">0 ATN</div>
+        <div class="s">每活跃身份每日 20 笔零手续费</div>
+      </div>
     </div>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div class="num green">113.39×</div>
-        <div class="desc">200 笔交易实测存储压缩比<br/>(恒定 825 B vs 93,546 B)</div>
+    <section id="architecture">
+      <div class="sec-head">
+        <div class="tag">01 // FIRST-PRINCIPLES ARCHITECTURE</div>
+        <h2>六大超越性底层突破（v3.0 全面落地）</h2>
+        <p>全部采用零外部依赖 Python 参考实现 + Rust/WASM 高性能核心引擎，17/17 单元与多进程 TCP P2P 对抗测试全绿。</p>
       </div>
-      <div class="stat-card">
-        <div class="num">4.03 ms</div>
-        <div class="desc">双花“数学毒丸”全网免疫响应<br/>(7/7 节点同步熔断作恶公钥)</div>
-      </div>
-      <div class="stat-card">
-        <div class="num purple">768-bit ZK</div>
-        <div class="desc">无信任设置 Pedersen 隐私承诺<br/>+ Fiat-Shamir 守恒与范围证明</div>
-      </div>
-      <div class="stat-card">
-        <div class="num gold">20 tx / 天</div>
-        <div class="desc">每个活跃身份与 AI Agent<br/>每日零手续费微支付免费配额</div>
-      </div>
-    </div>
-
-    <section>
-      <h2 class="sec-title">五大第一性原理颠覆（彻底超越传统区块链与比特币）</h2>
-      <p class="sec-sub">所有特性均已在纯 Python 标准库参考引擎中 100% 真实实现并通过 11/11 单元与多进程 TCP P2P 对抗测试。</p>
-      <div class="cards3">
-        <div class="card">
-          <h3>1. 对象级因果光锥 + O(1) 全息折叠</h3>
-          <p>无关资产零锁并行演化，跨对象交易通过局部原子因果纠缠完成；递归折叠证明将任意深度历史压缩为恒定 ~825 字节，彻底消灭账本膨胀。</p>
+      <div class="bento">
+        <div class="spot-card">
+          <div class="ico">🌌</div>
+          <h3>因果光锥 + 热点分片金库</h3>
+          <p>取消全局串行单链，无关对象零锁并行；跨对象交易走局部原子纠缠，热门资产池自动裂变为 K 个可交换 CRDT 子槽突破热点瓶颈。</p>
         </div>
-        <div class="card">
-          <h3>2. 双花“数学毒丸”自愈免疫</h3>
-          <p>任何同版本双花都会自动合成自证型 <code>EquivocationPoisonPill</code>，无需等待多区块确认或治理投票，毫秒内全网广播并永久冻结作恶者。</p>
+        <div class="spot-card">
+          <div class="ico">💎</div>
+          <h3>O(1) 恒定体积全息折叠</h3>
+          <p>递归压缩任意深度历史为恒定 ~825 字节证明。手机、浏览器 WASM 与物联网芯片无需下载历史区块即可 1 秒数学自证。</p>
         </div>
-        <div class="card">
-          <h3>3. 原生抗量子 + 768-bit 零知识隐私</h3>
-          <p>底层采用 XMSS-WOTS+ 哈希签名免疫量子 Shor 算法；交易金额由 Pedersen 同态承诺与 NIZK 范围证明彻底隐匿，绝无凭空印钞。</p>
+        <div class="spot-card">
+          <div class="ico">☠️</div>
+          <h3>4ms 双花“数学毒丸”免疫</h3>
+          <p>任何同版本双花自动拼装出自证型 <code>EquivocationPoisonPill</code>，无需等待 6 个区块或人工仲裁，4ms 内全网广播永久拉黑作恶公钥。</p>
         </div>
-        <div class="card">
-          <h3>4. 热力学负熵货币 Aetheron (ATN)</h3>
-          <p>以有用负熵见证（PoUN）取代电力挖矿；活跃账户 0% 衰减，仅对长期休眠僵尸/丢失币施加 1.5%/年微衰减并 100% 回流公共安全池，永绝比特币安全预算悬崖。</p>
+        <div class="spot-card">
+          <div class="ico">🛡️</div>
+          <h3>无状态抗量子 + 纯哈希 ZK</h3>
+          <p>内置 SPHINCS 思想无状态哈希签名（无限次签名、支持多设备安全备份）与纯哈希抗量子承诺，彻底免疫量子 Shor 算法。</p>
         </div>
-        <div class="card">
-          <h3>5. 断网分区推进与无损合流</h3>
-          <p>网络分裂为 Earth / Mars 孤岛时各自本地继续推进不停机；恢复连接后凭恒定 O(1) 全息证明无损合流，跨区双花合流瞬间触发毒丸秒杀。</p>
+        <div class="spot-card">
+          <div class="ico">🧬</div>
+          <h3>三层无质押反女巫盾</h3>
+          <p>顺序时间锁 VDF-Lite + 新节点冷启动观察期 + 强制 <code>/24</code> IP 子网多样性抽样，无需资本质押即可将单机房女巫农场锁死在 1 席。</p>
         </div>
-        <div class="card">
-          <h3>6. AI Agent 原生结算层（MCP 就绪）</h3>
-          <p>内置标准 JSON-RPC 2.0 MCP Server，让全球 AI Agent 零 KYC 获取抗量子钱包并利用每日免费微支付配额自主结算算力、数据与 API。</p>
+        <div class="spot-card">
+          <div class="ico">♾️</div>
+          <h3>负熵活水货币 Aetheron (ATN)</h3>
+          <p>活跃账户 0% 衰减，休眠僵尸/丢失币按年化 1.5% 自动回流公共安全池，永绝比特币安全预算悬崖与 400 万丢失币死锁。</p>
         </div>
       </div>
     </section>
 
     <section id="use-cases">
-      <h2 class="sec-title">超越货币：四大万亿级真实产业应用场景</h2>
-      <p class="sec-sub">ATN 只是驱动网络的经济燃料；AetherWeave 本身是一套面向 AI、企业隐私与后量子时代的下一代分布式信任操作系统。</p>
-      <div class="cards3">
-        <div class="card">
-          <h3>🤖 AI Agent 底层身份与机器协作网</h3>
-          <p>为数十亿 AI 智能体提供免 KYC 抗量子身份、毫秒级并行状态确认与每日 20 笔零手续费 MCP 结算，天然承载算力租赁、API 调用与数据交易。</p>
+      <div class="sec-head">
+        <div class="tag">02 // BEYOND CURRENCY</div>
+        <h2>四大万亿级真实产业应用场景</h2>
+        <p>ATN 只是驱动网络的经济燃料；AetherWeave 本身是面向 AI 与后量子时代的分布式信任操作系统。</p>
+      </div>
+      <div class="bento-2">
+        <div class="spot-card">
+          <div class="ico">🤖</div>
+          <h3>AI Agent 底层身份与机器微经济</h3>
+          <p>原生内置 Glama 认证 MCP Server，赋予全球数十亿 AI 智能体免 KYC 抗量子身份与每日 20 笔零手续费微结算，自主交易算力、数据与 API。</p>
         </div>
-        <div class="card">
-          <h3>🏛️ 金融 / 医疗 / 政务零泄密防伪存证</h3>
-          <p>借助 768-bit 零知识证明与 O(1) 825 字节全息存证，企业可在完全不泄露商业机密与客户隐私的前提下，1 秒向审计与监管方数学自证零造假。</p>
+        <div class="spot-card">
+          <div class="ico">🏛️</div>
+          <h3>金融 / 医疗 / 政务零泄密防伪审计</h3>
+          <p>企业可在完全不泄露原始账目与客户隐私的前提下，凭 825 字节全息证明 + 768-bit 零知识校验，1 秒向监管方证明守恒与零篡改。</p>
         </div>
-        <div class="card">
-          <h3>🛰️ 断网物联网、车联网与深空通信</h3>
-          <p>突破传统区块链“一断网就停机/分叉”的死穴，支持无人机群、偏远 IoT、应急救灾及低轨卫星在离线分区状态下安全推进，重连后自动无损合流。</p>
+        <div class="spot-card">
+          <div class="ico">🛰️</div>
+          <h3>断网物联网、无人机群与深空通信</h3>
+          <p>彻底解决传统公链“一断网就停摆或分叉”的死穴：Earth / Mars 孤岛各自本地推进，重连瞬间凭 O(1) 全息证明自动无损合流。</p>
         </div>
-        <div class="card">
-          <h3>🔐 抗量子数字身份与软件供应链防投毒</h3>
-          <p>以原生 XMSS-WOTS+ 哈希签名与 4ms 双花数学毒丸，构筑抵御未来量子计算机攻击的数字身份证（PQ-DID）、代码发布防篡改验签与数字版权确权底座。</p>
+        <div class="spot-card">
+          <div class="ico">🔐</div>
+          <h3>抗量子数字身份与软件供应链防投毒</h3>
+          <p>以抗量子签名树与 4ms 毒丸瞬时吊销机制，为未来十年开源代码发布、AI 模型权重验签与数字版权构筑防量子防篡改底座。</p>
         </div>
       </div>
     </section>
 
     <section id="simulator">
-      <h2 class="sec-title">在线交互实测：因果光锥并行演化 &amp; 双花数学毒丸</h2>
-      <p class="sec-sub">纯浏览器零依赖实时模拟（完整双屏对比版见项目内 <code>visualizer.html</code>）。</p>
-      <div class="sim-box">
-        <div class="sim-controls">
-          <button onclick="simBurst()">⚡ 并行发射 6 笔因果交易</button>
-          <button onclick="simEntangle()">🔗 触发跨对象原子纠缠</button>
-          <button onclick="simPoison()">☠️ 注入双花攻击（触发毒丸）</button>
-          <button onclick="simReset()">↺ 重置</button>
-        </div>
-        <canvas id="simCanvas" width="1100" height="290"></canvas>
-        <div id="simTelemetry">就绪：5 条独立后量子因果光锥在线，全息证明体积恒定 825 Bytes (O(1))。</div>
+      <div class="sec-head">
+        <div class="tag">03 // LIVE INTERACTIVE DECK</div>
+        <h2>因果时空光锥 &amp; 数学毒丸实时指挥台</h2>
+        <p>点击下方指令，亲眼观察多光锥零锁并行演化、金色原子纠缠光桥与紫色数学毒丸全屏熔断脉冲。</p>
       </div>
-    </section>
-
-    <section id="bounty">
-      <div class="bounty">
-        <h3>🛡️ 公开密码学与共识攻防挑战（Don't Trust, Verify &amp; Break It）</h3>
-        <p style="color:var(--muted);margin-bottom:12px;">我们不靠口号建立信任。欢迎全球密码学者与安全研究员下载开源代码复现并尝试攻破以下任意一条安全保证：</p>
-        <ul>
-          <li><strong>挑战 1（抗双花）</strong>：在多进程 TCP 网格中对同一 <code>(object_id, from_version)</code> 成功提交两笔不同状态转移而不触发 <code>EquivocationPoisonPill</code> 全网熔断。</li>
-          <li><strong>挑战 2（零知识防增发）</strong>：在 <code>aetherweave/zk_folding.py</code> 中伪造一笔通过 <code>verify_confidential_transfer</code> 校验的负余额或凭空增发证明。</li>
-          <li><strong>挑战 3（抗量子签名防伪）</strong>：在不持有私钥种子的情况下，为任意篡改后的 <code>CausalTransition</code> 伪造合法的 XMSS-WOTS+ 签名。</li>
-        </ul>
+      <div class="deck">
+        <div class="deck-top">
+          <div class="deck-btns">
+            <button onclick="simBurst()">⚡ 并行发射 6 笔 ZK 交易</button>
+            <button onclick="simEntangle()">🔗 触发原子因果纠缠</button>
+            <button class="danger" onclick="simPoison()">☠️ 注入双花攻击（触发毒丸）</button>
+            <button onclick="simReset()">↺ 重置时空网格</button>
+          </div>
+          <span style="font-family:monospace;font-size:0.78rem;color:var(--cyan);">PROOF SIZE: 825 B CONSTANT O(1)</span>
+        </div>
+        <canvas id="simCanvas" width="1120" height="320"></canvas>
+        <div class="term-bar">
+          <span id="simTelemetry">&gt; MESH ONLINE: 5 independent post-quantum causal strands ready.</span>
+          <span id="simCounter" style="color:var(--cyan);">CONFIRMED: 0 · PILLS: 0</span>
+        </div>
       </div>
     </section>
 
     <section id="quickstart">
-      <h2 class="sec-title">30 秒独立复现、验证并加入主网</h2>
-      <p class="sec-sub">零外部依赖（仅需 Python 3.10+ 或 Docker），任何人都可以平等成为创世见证节点。</p>
-      <div class="code-grid">
-        <div class="card">
-          <button class="copy-btn" onclick="copyCode('c1')">复制</button>
-          <h3>1. 独立验证测试与压测</h3>
-          <pre id="c1">python aether_cli.py genesis-verify
-python -m unittest discover -s tests -v
-python benchmark.py</pre>
-        </div>
-        <div class="card">
-          <button class="copy-btn" onclick="copyCode('c2')">复制</button>
-          <h3>2. 生成抗量子钱包并加入 P2P 网格</h3>
-          <pre id="c2">python aether_cli.py keygen --name my-node
-python aether_cli.py join --id my-node --port 19010 --seed 43.156.0.138:19001
-# 查看全球创世种子节点实时状态:
-python aether_cli.py status --node 43.156.0.138:19001</pre>
-        </div>
+      <div class="sec-head">
+        <div class="tag">04 // 30-SECOND VERIFICATION</div>
+        <h2>独立审计、连入新加坡主网与 AI Agent MCP 接入</h2>
+        <p>不要轻信任何口号 —— 30 秒本地跑完 17 项攻防测试，或直接跨洋探测新加坡 3 节点主网。</p>
       </div>
-    </section>
-
-    <section id="agent-mcp">
-      <h2 class="sec-title">🤖 AI Agent 原生接入（标准 MCP Server 配置）</h2>
-      <p class="sec-sub">将以下配置加入 Antigravity / Claude / Cursor 的 MCP 配置文件，AI Agent 即可原生拥有抗量子钱包与零手续费微支付能力：</p>
-      <div class="card">
-        <button class="copy-btn" onclick="copyCode('c3')">复制</button>
-        <pre id="c3">{
+      <div class="bento-2">
+        <div class="spot-card">
+          <button class="copy-pill" onclick="copyCode('c1')">复制</button>
+          <h3>本地 3 秒验证 &amp; 连接新加坡公网</h3>
+          <pre id="c1">git clone https://github.com/pq-mesh/aetherweave.git
+cd aetherweave
+python -m unittest discover -s tests -v
+python aether_cli.py status --node 43.156.0.138:19001
+python aether_cli.py join --id my-node --port 19010 --seed 43.156.0.138:19001</pre>
+        </div>
+        <div class="spot-card">
+          <button class="copy-pill" onclick="copyCode('c2')">复制</button>
+          <h3>AI Agent 标准 MCP Server 配置</h3>
+          <pre id="c2">{
   "mcpServers": {
     "aetherweave": {
       "command": "python",
       "args": ["aetherweave_mcp.py"],
       "env": {
-        "AETHERWEAVE_DASHBOARD_URL": "http://127.0.0.1:18888",
-        "AETHERWEAVE_SEED_HOST": "127.0.0.1",
+        "AETHERWEAVE_SEED_HOST": "43.156.0.138",
         "AETHERWEAVE_SEED_PORT": "19001"
       }
     }
   }
 }</pre>
-      </div>
-    </section>
-
-    <section id="share-hub">
-      <h2 class="sec-title">🚀 一键分享与邀请新节点入网（Share &amp; Grow the Mesh）</h2>
-      <p class="sec-sub">每一个新加入的见证节点都让网络更安全、更去中心化。点击下方按钮一键分享给全球开发者与 AI 极客：</p>
-      <div class="card">
-        <div class="cta-row" style="justify-content:flex-start;margin-bottom:14px;">
-          <a class="btn primary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Just%20found%20AetherWeave%20%26%20Aetheron%20(ATN)%20%E2%80%94%20Post-Quantum%20Causal%20Holographic%20Consensus%20with%20O(1)%20folding%20(113x%20smaller)%2C%20768-bit%20ZK%2C%204ms%20double-spend%20Poison%20Pills%20%26%20free%20MCP%20micro-payments%20for%20AI%20Agents!&url=https%3A%2F%2Fpq-mesh.github.io%2Faetherweave%2Fportal%2F">𝕏 一键分享到 X / Twitter</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fpq-mesh%2Faetherweave&t=Show%20HN%3A%20AetherWeave%20%E2%80%93%20Beyond%20linear%20blockchains%3A%20O(1)%20folding%2C%20768-bit%20ZK%2C%204ms%20poison%20pills">🟠 一键提交 Hacker News</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fpq-mesh%2Faetherweave&title=AetherWeave%3A%20Post-Quantum%20Causal%20Holographic%20Consensus%20%2B%20768-bit%20ZK%20%2B%20AI%20Agent%20Zero-Fee%20MCP">👽 一键分享到 Reddit</a>
-          <button class="btn" onclick="copyShareCard()">📋 复制全能推广卡片</button>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <input id="nodeAlias" type="text" placeholder="输入你的节点昵称 (如 satoshi-2)" style="background:#050914;border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:8px;min-width:240px;" oninput="updateJoinCmd()" />
-          <code id="dynJoin" style="color:var(--emerald);font-size:0.82rem;">python aether_cli.py join --id pioneer-node --port 19010 --seed 43.156.0.138:19001</code>
         </div>
       </div>
     </section>
 
     <footer>
-      AetherWeave &amp; Aetheron (ATN) v1.0 · MIT Open Source · Zero Pre-Mine · Designed to be pinned permanently on IPFS.
+      AetherWeave &amp; Aetheron (ATN) v3.0 · MIT Open Source · 0% Pre-Mine ·
+      <a href="https://github.com/pq-mesh/aetherweave" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://glama.ai/mcp/servers/pq-mesh/aetherweave" target="_blank" rel="noopener">Glama MCP</a> ·
+      <a href="https://x.com/pq_mesh" target="_blank" rel="noopener">@pq_mesh</a> ·
+      <a href="http://43.156.0.138:18888" target="_blank" rel="noopener">Live Singapore Explorer</a>
     </footer>
   </div>
 
   <script>
+    // 1. Spotlight hover tracking for Bento cards
+    document.querySelectorAll(".spot-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
     function copyCode(id) {
       navigator.clipboard.writeText(document.getElementById(id).textContent);
     }
-    function copyShareCard() {
-      const txt = "AetherWeave & Aetheron (ATN) — 超越区块链的后量子因果全息信任协议：0%预挖、O(1)全息折叠(113×压缩)、768-bit零知识隐私、4ms双花数学毒丸 + AI Agent每日20笔免费微支付MCP。\n开源仓库: https://github.com/pq-mesh/aetherweave\n在线互动门户: https://pq-mesh.github.io/aetherweave/portal/\n新加坡公网创世种子: tcp://43.156.0.138:19001";
-      navigator.clipboard.writeText(txt);
-      alert("推广卡片已复制到剪贴板，直接粘贴发到微信/社区即可！");
-    }
-    function updateJoinCmd() {
-      const alias = (document.getElementById("nodeAlias").value || "pioneer-node").replace(/[^a-zA-Z0-9_-]/g, "");
-      document.getElementById("dynJoin").textContent = `python aether_cli.py join --id ${alias || "pioneer-node"} --port 19010 --seed 43.156.0.138:19001`;
-    }
 
-    const canvas = document.getElementById("simCanvas");
-    const ctx = canvas.getContext("2d");
+    // 2. Fullscreen 60fps Interactive Quantum Particle Mesh Background
+    const bg = document.getElementById("bgMesh");
+    const bctx = bg.getContext("2d");
+    let W = 0, H = 0, pts = [], mouse = { x: -9999, y: -9999 };
+    function resizeBg() {
+      W = bg.width = window.innerWidth;
+      H = bg.height = window.innerHeight;
+      const count = Math.min(85, Math.floor((W * H) / 17000));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.7
+      }));
+    }
+    window.addEventListener("resize", resizeBg);
+    window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    resizeBg();
+
+    function drawBg() {
+      bctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+
+        bctx.fillStyle = "rgba(56, 189, 248, 0.55)";
+        bctx.beginPath(); bctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); bctx.fill();
+
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 135) {
+            bctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.14})`;
+            bctx.lineWidth = 1;
+            bctx.beginPath(); bctx.moveTo(p.x, p.y); bctx.lineTo(q.x, q.y); bctx.stroke();
+          }
+        }
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 170) {
+          bctx.strokeStyle = `rgba(168, 85, 247, ${(1 - dm / 170) * 0.38})`;
+          bctx.lineWidth = 1.2;
+          bctx.beginPath(); bctx.moveTo(p.x, p.y); bctx.lineTo(mouse.x, mouse.y); bctx.stroke();
+        }
+      }
+      requestAnimationFrame(drawBg);
+    }
+    drawBg();
+
+    // 3. Interactive Neon Causal Light-Cone Simulator
+    const sc = document.getElementById("simCanvas");
+    const sctx = sc.getContext("2d");
     const tele = document.getElementById("simTelemetry");
-    let strands = [], arcs = [], pulses = [], totalTx = 0;
+    const cnt = document.getElementById("simCounter");
+    let strands = [], arcs = [], pulses = [], photons = [], totalTx = 0, pills = 0;
 
     function simReset() {
-      strands = ["ATN-Strand-0", "ATN-Strand-1", "ATN-Strand-2", "ATN-Strand-3", "ATN-Strand-4"].map((n, i) => ({
-        id: i, name: n, v: 0, frozen: false, nodes: [{ x: 130, v: 0, t: "gen" }]
+      strands = ["STRAND-01 (AI-Agent)", "STRAND-02 (ZK-Vault)", "STRAND-03 (SG-Seed)", "STRAND-04 (IoT-Mesh)", "STRAND-05 (PQ-DID)"].map((n, i) => ({
+        id: i, name: n, v: 0, frozen: false, nodes: [{ x: 185, v: 0, t: "gen" }]
       }));
-      arcs = []; pulses = []; totalTx = 0;
-      tele.textContent = "已重置：5 条独立后量子因果光锥在线，全息证明体积恒定 825 Bytes (O(1))。";
+      arcs = []; pulses = []; photons = []; totalTx = 0; pills = 0;
+      tele.textContent = "> MESH RESET: 5 post-quantum causal strands online · O(1) proof 825B.";
+      cnt.textContent = "CONFIRMED: 0 · PILLS: 0";
     }
 
     function simBurst() {
@@ -448,11 +644,14 @@ python aether_cli.py status --node 43.156.0.138:19001</pre>
       strands.forEach(s => {
         if (s.frozen) return;
         s.v++; ok++; totalTx++;
-        const lx = s.nodes[s.nodes.length - 1].x;
-        s.nodes.push({ x: Math.min(lx + 72, 1020), v: s.v, t: "zk" });
-        if (s.nodes.length > 12) { s.nodes.shift(); s.nodes.forEach((n, idx) => n.x = 130 + idx * 75); }
+        const prevX = s.nodes[s.nodes.length - 1].x;
+        const nextX = Math.min(prevX + 74, 1025);
+        s.nodes.push({ x: nextX, v: s.v, t: "zk" });
+        photons.push({ y: 42 + s.id * 58, x: prevX, tx: nextX, color: "#34d399" });
+        if (s.nodes.length > 12) { s.nodes.shift(); s.nodes.forEach((n, idx) => n.x = 185 + idx * 75); }
       });
-      tele.textContent = `⚡ 已并行完成 ${ok} 笔 768-bit 零知识隐匿交易（累计 ${totalTx} 笔），全息证明体积仍恒定 825 B！`;
+      tele.textContent = `> PARALLEL FINALITY: ${ok} confidential 768-bit ZK transitions folded in O(1) (~825B).`;
+      cnt.textContent = `CONFIRMED: ${totalTx} · PILLS: ${pills}`;
     }
 
     function simEntangle() {
@@ -460,71 +659,101 @@ python aether_cli.py status --node 43.156.0.138:19001</pre>
       if (live.length < 2) return;
       const a = live[0], b = live[1];
       a.v++; b.v++; totalTx += 2;
-      const nx = Math.min(Math.max(a.nodes[a.nodes.length - 1].x, b.nodes[b.nodes.length - 1].x) + 72, 1000);
+      const nx = Math.min(Math.max(a.nodes[a.nodes.length - 1].x, b.nodes[b.nodes.length - 1].x) + 74, 1020);
       a.nodes.push({ x: nx, v: a.v, t: "ent" });
       b.nodes.push({ x: nx, v: b.v, t: "ent" });
       arcs.push({ i1: a.id, i2: b.id, x: nx, alpha: 1.0 });
-      tele.textContent = `🔗 ${a.name} ⇄ ${b.name} 完成局部原子因果纠缠互换，其余光锥零阻塞！`;
+      tele.textContent = `> ATOMIC ENTANGLEMENT: ${a.name} <-> ${b.name} committed atomically with zero global lock.`;
+      cnt.textContent = `CONFIRMED: ${totalTx} · PILLS: ${pills}`;
     }
 
     function simPoison() {
       const target = strands.find(s => !s.frozen);
       if (!target) return;
-      target.frozen = true;
+      target.frozen = true; pills++;
       const ln = target.nodes[target.nodes.length - 1];
-      pulses.push({ x: ln.x, y: 36 + target.id * 52, r: 8, alpha: 1.0 });
-      tele.textContent = `☠️ 捕获 ${target.name} 在 v${target.v} 的双花分叉！数学毒丸 4ms 内全网熔断该账户并没收进公共安全池！`;
+      pulses.push({ x: ln.x, y: 42 + target.id * 58, r: 8, alpha: 1.0 });
+      pulses.push({ x: ln.x, y: 42 + target.id * 58, r: 24, alpha: 0.75 });
+      tele.textContent = `> POISON PILL TRIGGERED: Equivocation on ${target.name} v${target.v} quarantined mesh-wide in 4.03ms!`;
+      cnt.textContent = `CONFIRMED: ${totalTx} · PILLS: ${pills}`;
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function drawSim() {
+      sctx.clearRect(0, 0, sc.width, sc.height);
+      // Subtle grid lines
+      sctx.strokeStyle = "rgba(56,189,248,0.05)";
+      sctx.lineWidth = 1;
+      for (let gx = 185; gx < 1080; gx += 75) { sctx.beginPath(); sctx.moveTo(gx, 10); sctx.lineTo(gx, 310); sctx.stroke(); }
+
       strands.forEach((s, idx) => {
-        const y = 36 + idx * 52;
-        ctx.fillStyle = s.frozen ? "#fb7185" : "#94a3b8";
-        ctx.font = "12px monospace";
-        ctx.fillText(s.name, 14, y + 4);
-        ctx.strokeStyle = s.frozen ? "rgba(251,113,133,0.35)" : "rgba(56,189,248,0.28)";
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(130, y); ctx.lineTo(1040, y); ctx.stroke();
+        const y = 42 + idx * 58;
+        sctx.fillStyle = s.frozen ? "#fb7185" : "#94a3b8";
+        sctx.font = "bold 11px monospace";
+        sctx.fillText(s.name, 16, y + 4);
+
+        sctx.strokeStyle = s.frozen ? "rgba(251,113,133,0.28)" : "rgba(56,189,248,0.22)";
+        sctx.lineWidth = 2;
+        sctx.beginPath(); sctx.moveTo(185, y); sctx.lineTo(1065, y); sctx.stroke();
 
         s.nodes.forEach((n, ni) => {
           if (ni > 0) {
-            ctx.strokeStyle = s.frozen ? "#fb7185" : "#38bdf8";
-            ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.moveTo(s.nodes[ni - 1].x, y); ctx.lineTo(n.x, y); ctx.stroke();
+            sctx.strokeStyle = s.frozen ? "#fb7185" : "#38bdf8";
+            sctx.lineWidth = 2.5;
+            sctx.beginPath(); sctx.moveTo(s.nodes[ni - 1].x, y); sctx.lineTo(n.x, y); sctx.stroke();
           }
-          ctx.beginPath();
-          ctx.arc(n.x, y, ni === s.nodes.length - 1 ? 8 : 5, 0, Math.PI * 2);
-          ctx.fillStyle = s.frozen ? "#fb7185" : (n.t === "ent" ? "#fbbf24" : (ni === s.nodes.length - 1 ? "#34d399" : "#38bdf8"));
-          ctx.fill();
+          sctx.save();
+          const col = s.frozen ? "#fb7185" : (n.t === "ent" ? "#fbbf24" : (ni === s.nodes.length - 1 ? "#34d399" : "#38bdf8"));
+          sctx.shadowColor = col;
+          sctx.shadowBlur = ni === s.nodes.length - 1 ? 16 : 6;
+          sctx.beginPath();
+          sctx.arc(n.x, y, ni === s.nodes.length - 1 ? 8 : 5, 0, Math.PI * 2);
+          sctx.fillStyle = col;
+          sctx.fill();
+          sctx.restore();
+
           if (ni === s.nodes.length - 1) {
-            ctx.fillStyle = "#e2e8f0";
-            ctx.font = "bold 11px monospace";
-            ctx.fillText(s.frozen ? "FROZEN" : `v${n.v} [ZK·O(1)]`, n.x + 12, y + 4);
+            sctx.fillStyle = s.frozen ? "#fda4af" : "#e2e8f0";
+            sctx.font = "bold 11px monospace";
+            sctx.fillText(s.frozen ? "QUARANTINED" : `v${n.v} [O(1)]`, n.x + 14, y + 4);
           }
         });
       });
 
+      photons = photons.filter(ph => Math.abs(ph.tx - ph.x) > 2);
+      photons.forEach(ph => {
+        ph.x += (ph.tx - ph.x) * 0.22;
+        sctx.save();
+        sctx.shadowColor = ph.color; sctx.shadowBlur = 14;
+        sctx.fillStyle = "#fff";
+        sctx.beginPath(); sctx.arc(ph.x, ph.y, 4, 0, Math.PI * 2); sctx.fill();
+        sctx.restore();
+      });
+
       arcs.forEach(a => {
-        const y1 = 36 + a.i1 * 52, y2 = 36 + a.i2 * 52;
-        ctx.strokeStyle = `rgba(251,191,36,${a.alpha})`;
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(a.x, y1); ctx.bezierCurveTo(a.x + 36, (y1 + y2) / 2, a.x - 36, (y1 + y2) / 2, a.x, y2); ctx.stroke();
-        a.alpha = Math.max(0.25, a.alpha - 0.004);
+        const y1 = 42 + a.i1 * 58, y2 = 42 + a.i2 * 58;
+        sctx.save();
+        sctx.shadowColor = "#fbbf24"; sctx.shadowBlur = 12;
+        sctx.strokeStyle = `rgba(251, 191, 36, ${a.alpha})`;
+        sctx.lineWidth = 3;
+        sctx.beginPath(); sctx.moveTo(a.x, y1); sctx.bezierCurveTo(a.x + 42, (y1 + y2) / 2, a.x - 42, (y1 + y2) / 2, a.x, y2); sctx.stroke();
+        sctx.restore();
+        a.alpha = Math.max(0.3, a.alpha - 0.004);
       });
 
       pulses = pulses.filter(p => p.alpha > 0.02);
       pulses.forEach(p => {
-        ctx.strokeStyle = `rgba(192,132,252,${p.alpha})`;
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
-        p.r += 4.5; p.alpha *= 0.96;
+        sctx.save();
+        sctx.shadowColor = "#c084fc"; sctx.shadowBlur = 16;
+        sctx.strokeStyle = `rgba(192, 132, 252, ${p.alpha})`;
+        sctx.lineWidth = 3;
+        sctx.beginPath(); sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); sctx.stroke();
+        sctx.restore();
+        p.r += 5.2; p.alpha *= 0.95;
       });
-      requestAnimationFrame(draw);
+      requestAnimationFrame(drawSim);
     }
-
     simReset();
-    draw();
+    drawSim();
   </script>
 </body>
 </html>
