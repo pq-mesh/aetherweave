@@ -92,6 +92,16 @@ python aether_cli.py join --id my-node --port 19010 --seed 43.156.0.138:19001
 docker compose up -d
 ```
 
+### One-Line HTTP 402 AI API Micro-Payment Middleware (`@aether_paywall`)
+Turn any Python AI function or API endpoint into a zero-fee, zero-KYC, 768-bit ZK micro-payment service with built-in replay protection:
+```python
+from aetherweave.paywall import aether_paywall, create_payment_header
+
+@aether_paywall(price_atn=1, receiver="atn15051ac9dea5cc831140ed7bcbe8c6e0b94b1156c")
+def run_ai_inference(prompt: str, payment_header: str = ""):
+    return {"answer": f"AI insight for: {prompt}"}
+```
+
 ### Native AI Agent Integration (MCP Server)
 Connect any MCP-compatible AI Agent directly to [aetherweave_mcp.py](aetherweave_mcp.py) for zero-KYC post-quantum wallets and zero-fee confidential micro-payments:
 ```json

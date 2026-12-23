@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aetherweave"
+version = "4.0.0"
+description = "Post-Quantum Causal Holographic Consensus, O(1) State Folding, 768-bit ZK Privacy & Zero-Fee AI Agent MCP Micro-Payments"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "AetherWeave Contributors" }
+]
+keywords = [
+  "post-quantum",
+  "zero-knowledge",
+  "mcp",
+  "ai-agents",
+  "micro-payments",
+  "distributed-systems",
+  "cryptography",
+  "http-402"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security :: Cryptography",
+  "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://pq-mesh.github.io/aetherweave/"
+Repository = "https://github.com/pq-mesh/aetherweave"
+Issues = "https://github.com/pq-mesh/aetherweave/issues"
+
+[project.scripts]
+aetherweave-mcp = "aetherweave_mcp:main"
+aether-cli = "aether_cli:main"
+aether-autopilot = "aether_autopilot:main"
+
+[tool.setuptools]
+py-modules = ["aetherweave_mcp", "aether_cli", "aether_autopilot"]
+
+[tool.setuptools.packages.find]
+include = ["aetherweave*"]

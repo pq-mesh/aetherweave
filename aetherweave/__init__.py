@@ -51,6 +51,12 @@ from .v2_upgrades import (
     AntiSybilGate,
     PQFrameCipher,
 )
+from .paywall import (
+    PaymentRequiredError,
+    aether_paywall,
+    create_payment_header,
+    verify_payment_header,
+)
 
 __all__ = [
     "domain_hash",
