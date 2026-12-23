@@ -8,3 +8,6 @@ venv/
 .DS_Store
 Thumbs.db
 dist/*.zip
+my_atn_wallet.json
+*wallet*.json
+data/

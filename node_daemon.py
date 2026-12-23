@@ -9,11 +9,23 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
+import os
 import signal
 import sys
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from aetherweave.p2p import P2PNodeServer
+
+
+def load_reward_address(wallet_path: str, explicit_addr: str) -> Optional[str]:
+    if explicit_addr:
+        return explicit_addr.strip()
+    if wallet_path and os.path.exists(wallet_path):
+        with open(wallet_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data.get("public_address")
+    return None
 
 
 def parse_peers(peers_str: str) -> Dict[str, Tuple[str, int]]:
@@ -30,6 +42,7 @@ def parse_peers(peers_str: str) -> Dict[str, Tuple[str, int]]:
 
 async def run_node(args: argparse.Namespace) -> None:
     peers = parse_peers(args.peers)
+    reward_addr = load_reward_address(args.wallet, args.reward_address)
     server = P2PNodeServer(
         node_id=args.id,
         host=args.host,
@@ -38,9 +51,14 @@ async def run_node(args: argparse.Namespace) -> None:
         committee_size=args.committee,
         quorum_threshold=args.quorum,
         key_height=args.key_height,
+        reward_address=reward_addr,
     )
     await server.start()
-    print(f"[AetherWeave] {args.id} listening on tcp://{args.host}:{args.port} (PQ pubkey={server.node.public_key[:16]}...)", flush=True)
+    print(
+        f"[AetherWeave] {args.id} listening on tcp://{args.host}:{args.port} "
+        f"(reward={server.reward_address}, PQ pubkey={server.node.public_key[:16]}...)",
+        flush=True,
+    )
 
     stop_event = asyncio.Event()
 
@@ -68,6 +86,8 @@ def main() -> None:
     parser.add_argument("--committee", type=int, default=5)
     parser.add_argument("--quorum", type=int, default=3)
     parser.add_argument("--key-height", type=int, default=9)
+    parser.add_argument("--wallet", default="", help="Path to local wallet JSON (binds public_address for PoUN rewards)")
+    parser.add_argument("--reward-address", default="", help="Explicit ATN reward address override")
     args = parser.parse_args()
     try:
         asyncio.run(run_node(args))

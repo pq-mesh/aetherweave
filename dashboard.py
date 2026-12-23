@@ -276,9 +276,9 @@ HTML_PAGE = """<!DOCTYPE html>
           <div class="kv">
             OS PID: <b>${n.pid || 'OFFLINE'}</b><br/>
             后量子公钥: <b>${n.pubkey || '-'}</b><br/>
-            ZK 隐匿交易数: <b style="color:var(--green)">${n.zk_tx_count ?? 0}</b><br/>
-            毒丸熔断数: <b style="color:var(--rose)">${n.poison_pills ?? 0}</b><br/>
-            全息对象数: <b>${n.objects ? Object.keys(n.objects).length : 0}</b>
+            收款地址: <b style="color:var(--gold)">${n.reward_address ? n.reward_address.slice(0,18)+'...' : '-'}</b><br/>
+            已赚奖励: <b style="color:var(--green)">${(n.reward_balance_atn ?? 0).toFixed(4)} ATN</b> (功绩 ${n.reward_merit_score ?? 0})<br/>
+            ZK 隐匿交易数: <b style="color:var(--cyan)">${n.zk_tx_count ?? 0}</b> · 毒丸: <b style="color:var(--rose)">${n.poison_pills ?? 0}</b>
           </div>
         </div>
       `).join("");

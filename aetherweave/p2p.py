@@ -172,11 +172,13 @@ class P2PNodeServer:
         committee_size: int = 5,
         quorum_threshold: int = 3,
         key_height: int = 9,
+        reward_address: Optional[str] = None,
     ):
         self.node_id = node_id
         self.host = host
         self.port = port
         self.peers = peers  # node_id -> (host, port)
+        self.reward_address = reward_address or node_id
         self.node = AetherNode(
             node_id=node_id,
             committee_size=committee_size,
@@ -184,6 +186,7 @@ class P2PNodeServer:
             key_height=key_height,
         )
         self.economics = AetheronEconomicsEngine()
+        self.economics.mint_genesis_account(self.reward_address, 0.0)
         self.peer_pubkeys: Dict[str, str] = {node_id: self.node.public_key}
         self.zk_tx_count: int = 0
         self.started_at: float = time.time()
@@ -263,6 +266,7 @@ class P2PNodeServer:
                 }
                 for oid, obj in self.node.store.objects.items()
             }
+            reward_acc = self.economics.accounts.get(self.reward_address)
             return {
                 "ok": True,
                 "node_id": self.node_id,
@@ -271,6 +275,9 @@ class P2PNodeServer:
                 "port": self.port,
                 "uptime_sec": round(time.time() - self.started_at, 1),
                 "pubkey": self.node.public_key[:16] + "...",
+                "reward_address": self.reward_address,
+                "reward_balance_atn": reward_acc.balance if reward_acc else 0.0,
+                "reward_merit_score": round(reward_acc.merit_score, 2) if reward_acc else 0.0,
                 "known_peers": len(self.peer_pubkeys),
                 "zk_tx_count": self.zk_tx_count,
                 "poison_pills": len(self.node.consensus.poison_pills),
@@ -304,7 +311,7 @@ class P2PNodeServer:
                 return {"ok": False, "poison_pill": _serialize_pill(pill), "reason": reason}
             if vote is None:
                 return {"ok": False, "reason": reason}
-            self.economics.record_witness_negentropy(self.node_id, 1)
+            self.economics.record_witness_negentropy(self.reward_address, 1)
             return {"ok": True, "vote": _serialize_vote(vote)}
 
         if mtype == "COMMIT_TRANSITION":
