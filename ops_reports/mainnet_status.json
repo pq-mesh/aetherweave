@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-12-23 01:55:14 UTC",
+  "online_seeds": 3,
+  "total_seeds": 3,
+  "healthy": true,
+  "seeds": [
+    {
+      "seed": "sg-seed-0",
+      "endpoint": "43.156.0.138:19001",
+      "online": true,
+      "latency_ms": 224.6,
+      "uptime_sec": 580.9,
+      "pubkey": "fa8e4c5edaa666d7...",
+      "reward_address": "atn15051ac9dea5cc831140ed7bcbe8c6e0b94b1156c",
+      "reward_balance_atn": 0.0,
+      "reward_merit_score": 0.0,
+      "known_peers": 1,
+      "zk_tx_count": 0,
+      "poison_pills": 0,
+      "total_supply_atn": 0.0,
+      "commons_pool_atn": 0.0
+    },
+    {
+      "seed": "sg-seed-1",
+      "endpoint": "43.156.0.138:19002",
+      "online": true,
+      "latency_ms": 221.9,
+      "uptime_sec": 580.6,
+      "pubkey": "284125bca387c491...",
+      "reward_address": "atn15051ac9dea5cc831140ed7bcbe8c6e0b94b1156c",
+      "reward_balance_atn": 0.0,
+      "reward_merit_score": 0.0,
+      "known_peers": 1,
+      "zk_tx_count": 0,
+      "poison_pills": 0,
+      "total_supply_atn": 0.0,
+      "commons_pool_atn": 0.0
+    },
+    {
+      "seed": "sg-seed-2",
+      "endpoint": "43.156.0.138:19003",
+      "online": true,
+      "latency_ms": 158.9,
+      "uptime_sec": 580.9,
+      "pubkey": "3db78d5c4b65d81d...",
+      "reward_address": "atn15051ac9dea5cc831140ed7bcbe8c6e0b94b1156c",
+      "reward_balance_atn": 0.0,
+      "reward_merit_score": 0.0,
+      "known_peers": 1,
+      "zk_tx_count": 0,
+      "poison_pills": 0,
+      "total_supply_atn": 0.0,
+      "commons_pool_atn": 0.0
+    }
+  ]
+}
