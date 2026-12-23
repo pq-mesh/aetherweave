@@ -49,10 +49,13 @@ def main() -> None:
     print(" Deploying AetherWeave 5-Node Real Multi-Process TCP P2P Cluster")
     print("=" * 70)
 
-    wallet_path = os.path.join(base_dir, "my_atn_wallet.json")
-    has_wallet = os.path.exists(wallet_path)
-    if has_wallet:
-        print(f"  * Binding Genesis Witness Reward Wallet: {wallet_path}")
+    reward_addr = os.environ.get("AETHERWEAVE_REWARD_ADDRESS", "").strip()
+    reward_file = os.path.join(base_dir, "reward_address.txt")
+    if not reward_addr and os.path.exists(reward_file):
+        with open(reward_file, "r", encoding="utf-8") as f:
+            reward_addr = f.read().strip()
+    if reward_addr:
+        print(f"  * Binding Public-Only Witness Reward Address (Cold Wallet Mode): {reward_addr}")
 
     try:
         for nid, (host, port) in CLUSTER_NODES.items():
@@ -67,8 +70,8 @@ def main() -> None:
                 "--quorum", "3",
                 "--key-height", "8",
             ]
-            if has_wallet:
-                cmd.extend(["--wallet", wallet_path])
+            if reward_addr:
+                cmd.extend(["--reward-address", reward_addr])
             proc = subprocess.Popen(cmd, cwd=base_dir)
             procs.append(proc)
             print(f"  -> Spawned {nid} (PID={proc.pid}) on tcp://{host}:{port}")

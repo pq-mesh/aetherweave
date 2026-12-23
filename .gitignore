@@ -10,4 +10,5 @@ Thumbs.db
 dist/*.zip
 my_atn_wallet.json
 *wallet*.json
+reward_address.txt
 data/

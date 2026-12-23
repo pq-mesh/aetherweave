@@ -5,6 +5,7 @@ services:
       python node_daemon.py --id node-0 --host 0.0.0.0 --port 19001
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
+      --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-0}"
     ports:
       - "19001:19001"
     restart: unless-stopped
@@ -15,6 +16,7 @@ services:
       python node_daemon.py --id node-1 --host 0.0.0.0 --port 19002
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
+      --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-1}"
     ports:
       - "19002:19002"
     restart: unless-stopped
@@ -25,6 +27,7 @@ services:
       python node_daemon.py --id node-2 --host 0.0.0.0 --port 19003
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
+      --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-2}"
     ports:
       - "19003:19003"
     restart: unless-stopped
