@@ -30,6 +30,16 @@ Legacy blockchains force an asynchronous universe into a single global serial qu
 
 ---
 
+## v2.0 Transcendental Upgrades (All 5 v1.0 Trade-Offs Solved)
+
+- **Stateless Post-Quantum Signatures** ([v2_upgrades.py](aetherweave/v2_upgrades.py)): SPHINCS-style FORS-Lite hash signatures — unlimited signatures, zero state counter, 100% safe across multi-device wallet backups.
+- **Pure Hash-Based Post-Quantum Commitments**: Eliminates discrete-log assumptions for end-to-end quantum resistance.
+- **Commutative Sharded Hot Vaults**: Splits high-contention hot objects into K parallel CRDT shards with O(1) deterministic aggregation.
+- **3-Layer Zero-Stake Anti-Sybil Gate**: Sequential VDF-Lite admission proof + probation epoch ramp + mandatory `/24` IP subnet diversity (single-datacenter Sybil farms capped at 1 witness seat).
+- **Crash-Safe SQLite WAL Persistence + Dynamic Gossip + PQ Frame Cipher** ([storage.py](aetherweave/storage.py)): Survives restarts/power loss with automatic peer discovery and SHA3-CTR + BLAKE2b authenticated TCP encryption.
+
+---
+
 ## Beyond Currency: Real-World Infrastructure Use Cases
 
 Aetheron (ATN) is only the economic fuel — **AetherWeave** itself is a post-blockchain distributed trust OS built for:

@@ -6,6 +6,9 @@ services:
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
       --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-0}"
+      --db /app/data/node-0.db
+    volumes:
+      - ./data:/app/data
     ports:
       - "19001:19001"
     restart: unless-stopped
@@ -17,6 +20,9 @@ services:
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
       --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-1}"
+      --db /app/data/node-1.db
+    volumes:
+      - ./data:/app/data
     ports:
       - "19002:19002"
     restart: unless-stopped
@@ -28,6 +34,9 @@ services:
       --peers "node-0=node-0:19001,node-1=node-1:19002,node-2=node-2:19003"
       --committee 3 --quorum 2 --key-height 8
       --reward-address "${AETHERWEAVE_REWARD_ADDRESS:-node-2}"
+      --db /app/data/node-2.db
+    volumes:
+      - ./data:/app/data
     ports:
       - "19003:19003"
     restart: unless-stopped

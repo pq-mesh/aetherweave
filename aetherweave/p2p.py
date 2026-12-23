@@ -21,8 +21,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from .causal import CausalStateObject, CausalTransition, VectorClock
 from .consensus import EquivocationPoisonPill, QuorumCertificate, WitnessCommittee, WitnessVote
 from .crypto import HolographicProof, PQIdentity, PQSignature
-from .economics import AetheronEconomicsEngine
+from .economics import AccountEconomicState, AetheronEconomicsEngine
 from .network import AetherNode
+from .storage import SQLiteLedgerStore
 from .zk_folding import ZKConfidentialTransferProof, ZKHolographicEngine
 
 
@@ -173,11 +174,12 @@ class P2PNodeServer:
         quorum_threshold: int = 3,
         key_height: int = 9,
         reward_address: Optional[str] = None,
+        db_path: Optional[str] = None,
     ):
         self.node_id = node_id
         self.host = host
         self.port = port
-        self.peers = peers  # node_id -> (host, port)
+        self.peers = dict(peers)  # node_id -> (host, port)
         self.reward_address = reward_address or node_id
         self.node = AetherNode(
             node_id=node_id,
@@ -186,11 +188,80 @@ class P2PNodeServer:
             key_height=key_height,
         )
         self.economics = AetheronEconomicsEngine()
-        self.economics.mint_genesis_account(self.reward_address, 0.0)
+        self.db: Optional[SQLiteLedgerStore] = SQLiteLedgerStore(db_path) if db_path else None
+        self.zk_tx_count: int = int(self.db.get_meta("zk_tx_count", 0)) if self.db else 0
+        if self.db is not None:
+            self._restore_from_db()
+        if self.reward_address not in self.economics.accounts:
+            self.economics.mint_genesis_account(self.reward_address, 0.0)
+            self._persist_economics()
         self.peer_pubkeys: Dict[str, str] = {node_id: self.node.public_key}
-        self.zk_tx_count: int = 0
         self.started_at: float = time.time()
         self._server: Optional[asyncio.AbstractServer] = None
+
+    def _restore_from_db(self) -> None:
+        assert self.db is not None
+        for row in self.db.load_all_objects():
+            proof = HolographicProof(**row["proof"])
+            obj = CausalStateObject(
+                object_id=row["object_id"],
+                owner_pubkey=row["owner_pubkey"],
+                state=row["state"],
+                version=row["version"],
+                vector_clock=VectorClock(row["vector_clock"]),
+                holographic_proof=proof,
+                frozen=row["frozen"],
+            )
+            self.node.store.objects[obj.object_id] = obj
+        for acc in self.db.load_all_accounts():
+            self.economics.accounts[acc["account_id"]] = AccountEconomicState(
+                account_id=acc["account_id"],
+                balance=acc["balance"],
+                last_active_epoch=acc["last_active_epoch"],
+                merit_score=acc["merit_score"],
+                quarantined=acc["quarantined"],
+            )
+        self.economics.current_epoch = int(self.db.get_meta("current_epoch", 0))
+        self.economics.total_supply = float(self.db.get_meta("total_supply", 0.0))
+        self.economics.commons_security_pool = float(self.db.get_meta("commons_security_pool", 0.0))
+        self.economics.cumulative_demurrage_recycled = float(self.db.get_meta("cumulative_demurrage_recycled", 0.0))
+        self.economics.cumulative_negentropy_minted = float(self.db.get_meta("cumulative_negentropy_minted", 0.0))
+        for p in self.db.load_poison_pills():
+            self.node.consensus.quarantined_pubkeys.add(p["owner_pubkey"])
+        for nid, (h, port) in self.db.load_peers().items():
+            if nid not in self.peers:
+                self.peers[nid] = (h, port)
+
+    def _persist_object(self, obj: CausalStateObject) -> None:
+        if self.db is None:
+            return
+        self.db.save_object(
+            object_id=obj.object_id,
+            owner_pubkey=obj.owner_pubkey,
+            version=obj.version,
+            frozen=obj.frozen,
+            state=obj.state,
+            vector_clock=obj.vector_clock.to_dict(),
+            proof_dict=obj.holographic_proof.to_dict(),
+        )
+
+    def _persist_economics(self) -> None:
+        if self.db is None:
+            return
+        for acc in self.economics.accounts.values():
+            self.db.save_account(
+                account_id=acc.account_id,
+                balance=acc.balance,
+                last_active_epoch=acc.last_active_epoch,
+                merit_score=acc.merit_score,
+                quarantined=acc.quarantined,
+            )
+        self.db.set_meta("current_epoch", self.economics.current_epoch)
+        self.db.set_meta("total_supply", self.economics.total_supply)
+        self.db.set_meta("commons_security_pool", self.economics.commons_security_pool)
+        self.db.set_meta("cumulative_demurrage_recycled", self.economics.cumulative_demurrage_recycled)
+        self.db.set_meta("cumulative_negentropy_minted", self.economics.cumulative_negentropy_minted)
+        self.db.set_meta("zk_tx_count", self.zk_tx_count)
 
     async def start(self) -> None:
         self._server = await asyncio.start_server(self._handle_client, self.host, self.port)
@@ -286,6 +357,29 @@ class P2PNodeServer:
                 "economics": self.economics.summary(),
             }
 
+        if mtype == "GET_PEERS":
+            return {
+                "ok": True,
+                "peers": {nid: [h, p] for nid, (h, p) in self.peers.items()},
+            }
+
+        if mtype == "PEER_ANNOUNCE":
+            pid = str(msg["node_id"])
+            phost = str(msg["host"])
+            pport = int(msg["port"])
+            ppub = str(msg.get("pubkey", ""))
+            is_new = pid not in self.peers
+            self.peers[pid] = (phost, pport)
+            if ppub:
+                self.peer_pubkeys[pid] = ppub
+            if self.db is not None:
+                self.db.save_peer(pid, phost, pport, ppub)
+            if is_new and msg.get("gossip", True):
+                fwd = dict(msg)
+                fwd["gossip"] = False
+                await self._broadcast_peers(fwd)
+            return {"ok": True, "known_peers": len(self.peers), "newly_added": is_new}
+
         if mtype == "REGISTER_GENESIS":
             obj_id = msg["object_id"]
             owner_pk = msg["owner_pubkey"]
@@ -293,8 +387,10 @@ class P2PNodeServer:
             atn_balance = float(msg.get("atn_balance", 0.0))
             obj = CausalStateObject.create_genesis(obj_id, owner_pk, initial_state)
             self.node.register_genesis(obj)
+            self._persist_object(obj)
             if obj_id not in self.economics.accounts and atn_balance >= 0:
                 self.economics.mint_genesis_account(obj_id, atn_balance)
+                self._persist_economics()
             if msg.get("broadcast", False):
                 fwd = dict(msg)
                 fwd["broadcast"] = False
@@ -322,6 +418,8 @@ class P2PNodeServer:
             updated = self.node.commit_transition(tx, cert, self.peer_pubkeys, threshold)
             if msg.get("is_zk", False):
                 self.zk_tx_count += 1
+            self._persist_object(updated)
+            self._persist_economics()
             return {
                 "ok": True,
                 "object_id": updated.object_id,
@@ -403,10 +501,17 @@ class P2PNodeServer:
             activated = self.node.receive_poison_pill(pill)
             if activated:
                 self.economics.slash_equivocator(pill.object_id)
+                if self.db is not None:
+                    self.db.save_poison_pill(pill.pill_id, pill.object_id, pill.owner_pubkey, msg["pill"])
+                obj = self.node.store.get(pill.object_id)
+                if obj is not None:
+                    self._persist_object(obj)
+                self._persist_economics()
             return {"ok": True, "activated": activated, "pill_id": pill.pill_id}
 
         if mtype == "ADVANCE_EPOCH":
             snap = self.economics.advance_epoch()
+            self._persist_economics()
             if msg.get("broadcast", False):
                 fwd = dict(msg)
                 fwd["broadcast"] = False

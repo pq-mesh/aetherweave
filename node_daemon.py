@@ -52,6 +52,7 @@ async def run_node(args: argparse.Namespace) -> None:
         quorum_threshold=args.quorum,
         key_height=args.key_height,
         reward_address=reward_addr,
+        db_path=args.db or None,
     )
     await server.start()
     print(
@@ -88,6 +89,7 @@ def main() -> None:
     parser.add_argument("--key-height", type=int, default=9)
     parser.add_argument("--wallet", default="", help="Path to local wallet JSON (binds public_address for PoUN rewards)")
     parser.add_argument("--reward-address", default="", help="Explicit ATN reward address override")
+    parser.add_argument("--db", default="", help="SQLite persistence path (e.g. data/node-0.db) for crash-safe ledger")
     args = parser.parse_args()
     try:
         asyncio.run(run_node(args))

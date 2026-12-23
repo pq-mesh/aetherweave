@@ -41,8 +41,11 @@ INCLUDE_FILES = [
     "aetherweave/economics.py",
     "aetherweave/p2p.py",
     "aetherweave/genesis.py",
+    "aetherweave/storage.py",
+    "aetherweave/v2_upgrades.py",
     "tests/test_aetherweave.py",
     "tests/test_fullstack_p2p_zk_econ.py",
+    "tests/test_v2_upgrades.py",
 ]
 
 
