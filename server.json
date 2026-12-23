@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pq-mesh/aetherweave",
+  "description": "Post-quantum causal holographic consensus & Aetheron (ATN) MCP server providing zero-KYC wallets, 768-bit ZK privacy, and 20 zero-fee micro-payments/day for AI Agents.",
+  "version": "4.1.0",
+  "repository": {
+    "url": "https://github.com/pq-mesh/aetherweave",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "aetherweave",
+      "version": "4.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

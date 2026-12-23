@@ -5,6 +5,11 @@ Tests for the One-Line HTTP 402 AI API Micro-Payment Middleware (`@aether_paywal
 import secrets
 import unittest
 
+from aetherweave.agent_adapters import (
+    AetherAutoPayAgent,
+    dispatch_agent_tool,
+    get_openai_tools,
+)
 from aetherweave.paywall import (
     PaymentRequiredError,
     aether_paywall,
@@ -58,6 +63,33 @@ class TestAetherPaywall(unittest.TestCase):
         )
         with self.assertRaises(PaymentRequiredError):
             premium_ai_endpoint("wrong receiver", payment_header=wrong_header)
+
+    def test_autonomous_402_autopay_agent_and_openai_tools(self):
+        tools = get_openai_tools()
+        self.assertEqual(len(tools), 2)
+        w = dispatch_agent_tool("aether_create_wallet", {"alias": "gpt-agent"})
+        self.assertTrue(w["address"].startswith("atn1"))
+        q = dispatch_agent_tool("aether_check_free_quota", {"amount_atn": 2.0, "used_today": 1})
+        self.assertTrue(q["zero_fee"])
+
+        @aether_paywall(price_atn=5, receiver="atn1_oracle")
+        def oracle(q_str: str, payment_header: str = "") -> dict:
+            return {"query": q_str, "signal": "OK"}
+
+        @aether_paywall(price_atn=100, receiver="atn1_expensive")
+        def expensive_api(q_str: str, payment_header: str = "") -> dict:
+            return {"query": q_str}
+
+        agent = AetherAutoPayAgent(initial_balance=500, max_auto_pay_atn=20)
+        # Transparently intercepts HTTP 402, generates 768-bit ZK proof, and succeeds!
+        res = agent.call_paid_endpoint(oracle, "market-check")
+        self.assertEqual(res["signal"], "OK")
+        self.assertEqual(agent.paid_calls, 1)
+        self.assertEqual(agent.total_spent, 5)
+
+        # Spending cap blocks overpriced endpoint automatically
+        with self.assertRaises(PermissionError):
+            agent.call_paid_endpoint(expensive_api, "too-costly")
 
 
 if __name__ == "__main__":

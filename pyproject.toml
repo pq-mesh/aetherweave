@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aetherweave"
-version = "4.0.0"
+version = "4.1.0"
 description = "Post-Quantum Causal Holographic Consensus, O(1) State Folding, 768-bit ZK Privacy & Zero-Fee AI Agent MCP Micro-Payments"
 readme = "README.md"
 license = { text = "MIT" }
