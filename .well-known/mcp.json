@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "aetherweave": {
+      "command": "python",
+      "args": ["aetherweave_mcp.py"],
+      "repository": "https://github.com/pq-mesh/aetherweave",
+      "description": "Zero-KYC Post-Quantum Wallets & Zero-Fee 768-bit ZK Micro-Payments on AetherWeave Mainnet",
+      "tools": [
+        "aether_keygen",
+        "aether_genesis_verify",
+        "aether_cluster_status",
+        "aether_fee_quote",
+        "aether_zk_pay"
+      ]
+    }
+  }
+}

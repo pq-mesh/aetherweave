@@ -1,0 +1,21 @@
+{
+  "name": "AetherWeave & Aetheron (ATN)",
+  "version": "1.0.0",
+  "description": "Post-Quantum Causal Holographic Consensus & Zero-Fee Micro-Payment Settlement Layer for AI Agents and Humans (0% Pre-Mine, O(1) State Folding, 768-bit ZK Privacy, 4ms Equivocation Poison Pill).",
+  "url": "https://pq-mesh.github.io/aetherweave/portal/",
+  "repository": "https://github.com/pq-mesh/aetherweave",
+  "license": "MIT",
+  "capabilities": {
+    "post_quantum_signatures": "XMSS-WOTS+ (w=16, SHA3-256 / BLAKE2b)",
+    "zero_knowledge_privacy": "768-bit RFC2409 Pedersen + Fiat-Shamir NIZK Conservation & Range Proofs",
+    "state_complexity": "O(1) Holographic Folding (~825 bytes/object)",
+    "free_micro_quota": "20 zero-fee transactions per epoch per active identity",
+    "mcp_server": "python aetherweave_mcp.py (JSON-RPC 2.0 stdio)"
+  },
+  "mainnet_seeds": [
+    "tcp://43.156.0.138:19001",
+    "tcp://43.156.0.138:19002",
+    "tcp://43.156.0.138:19003"
+  ],
+  "llms_txt": "https://pq-mesh.github.io/aetherweave/portal/llms.txt"
+}
